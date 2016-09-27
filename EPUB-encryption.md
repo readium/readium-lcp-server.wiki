@@ -10,6 +10,7 @@ Parameters:
 - *lcpsv*: optional http endpoint of the LCP server for notifying that new content is available.
 
 The software:
+
 1. Loads the source epub file, exits on error if the file is not found or is not parsable.
 1. If the content identifier was not set as an input parameter, generates a unique identifier (content-id).
 1. If the target location is not set, the default output file will be “<content-id>.epub” and this file will be stored in the current directory.
