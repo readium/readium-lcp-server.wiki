@@ -10,26 +10,26 @@ Parameters:
 - *lcpsv*: optional http endpoint of the LCP server for notifying that new content is available.
 
 The software:
-- Loads the source epub file, exits on error if the file is not found or is not parsable.
-- If the content identifier was not set as an input parameter, generates a unique identifier (content-id).
-- If the target location is not set, the default output file will be “<content-id>.epub” and this file will be stored in the current directory.
-- Generates a content encryption key (content-encryption-key)
-- Encrypts the source content, exits on error if the process aborts.
-- Uploads the protected epub file to the target location (protected-content-location), exits on error if the process aborts.  
-- Sends a json struct to stdout, with the following json data:
+1 Loads the source epub file, exits on error if the file is not found or is not parsable.
+1 If the content identifier was not set as an input parameter, generates a unique identifier (content-id).
+1 If the target location is not set, the default output file will be “<content-id>.epub” and this file will be stored in the current directory.
+1 Generates a content encryption key (content-encryption-key)
+1 Encrypts the source content, exits on error if the process aborts.
+1 Uploads the protected epub file to the target location (protected-content-location), exits on error if the process aborts.  
+1 Sends a json struct to stdout, with the following json data:
   - content-id
   - content-encryption-key
   - protected-content-location
-- Optionally, sends a notification to the “lcpsv” server, using PUT on <lcpsv>/content/<content-id> with the preceding json structure as payload.
+1 Optionally, sends a notification to the “lcpsv” server, using PUT on <lcpsv>/content/<content-id> with the preceding json structure as payload.
 
 In case of error, stderr contains an error message in plain text.
 
 In order to prepare encrypted files, you will simply have to:
 
-- check access to the source folder, where unprotected EPUB files are stored (e.g. ~/epubfiles)
-- create a target folder for encrypted files (e.g. ~/readiumlcp/encfiles)
-- move to $GOPATH (cd $GOPATH)
-- execute lcpencrypt from the bin subfolder:
+1 check access to the source folder, where unprotected EPUB files are stored (e.g. ~/epubfiles)
+1 create a target folder for encrypted files (e.g. ~/readiumlcp/encfiles)
+1 move to $GOPATH (cd $GOPATH)
+1 execute lcpencrypt from the bin subfolder:
 
 Example: 
 ` bin/lcpencrypt -input "~/epubfiles/epub31.epub" -contentid epub31 -output "~/readiumlcp/encfiles/epub31.lcp.epub" `
