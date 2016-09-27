@@ -1,6 +1,8 @@
 This command line cross-platform executable is meant to be part of any kind of processing pipeline. 
 Note that several processes can be active in parallel if necessary.
 
+## Usage
+
 Name: lcpencrypt
 
 Parameters:
@@ -9,7 +11,9 @@ Parameters:
 - *output*: optional target location for the protected content. The utility can upload files to a file system or an http(s) server (using PUT);
 - *lcpsv*: optional http endpoint of the LCP server for notifying that new content is available.
 
-The software:
+## Processing
+
+The utility:
 
 1. Loads the source epub file, exits on error if the file is not found or is not parsable.
 1. If the content identifier was not set as an input parameter, generates a unique identifier (content-id).
@@ -24,6 +28,8 @@ The software:
 1. Optionally, sends a notification to the “lcpsv” server, using PUT on <lcpsv>/content/<content-id> with the preceding json structure as payload.
 
 In case of error, stderr contains an error message in plain text.
+
+## Using lcpencrypt
 
 In order to prepare encrypted files, you will simply have to:
 
