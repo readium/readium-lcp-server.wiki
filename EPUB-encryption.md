@@ -5,4 +5,5 @@ In order to prepare encrypted files, you will simply have to:
 - move to $GOPATH (cd $GOPATH)
 - execute lcpencrypt from the bin subfolder:
 
+Example: 
 `> bin/lcpencrypt -input "~/epubfiles/epub31.epub" -contentid epub31 -output "~/readiumlcp/encfiles/epub31.lcp.epub" `
