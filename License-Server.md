@@ -159,13 +159,13 @@ The provider frontend passes the following arguments:
 * The user passphrase and corresponding hint, for this publication,
 * The user rights, to be included in the license.  
 
-**POST <LCPbaseURL>/licenses/<license_id>**
+**POST \<LCPbaseURL>/licenses/\<license_id>**
 
 Payload: {partial license} (json)
 
 The payload structure is a partial LCP license document, which will be completed by the License Server. Its structure is the same as the structure used for the generation of a new license. 
 
-__Return: __
+__Return:__
 * 200 + the requested license: ok
 * 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
 
