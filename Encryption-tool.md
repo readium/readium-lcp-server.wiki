@@ -2,7 +2,7 @@ The goal of this  cross-platform command line executable is to be usable on any 
 
 Note that several processes can be active in parallel if necessary.
 
-Name: lcpencrypt
+Name: __lcpencrypt__
 
 __Parameters:__
 * __input__: source file locator. The utility can load files from a file system or an http(s) server (using GET);
@@ -33,8 +33,19 @@ __The software:__
 
 In case of error, stdout still contains a json struct with an error message, but stderr contains only the error message in plain text.
 
-
-
 __Implementation notes:__
 * The communication between the utility and the LCP server is currently only protected by the use of https. 
 * The encryption utility does not communicate with the provider’s backend; therefore the issue of content matching between provider products and protected contents is out of scope of this project. 
+
+
+## Using lcpencrypt
+
+In order to prepare encrypted files, you will simply have to:
+
+1. check access to the source folder, where unprotected EPUB files are stored (e.g. ~/epubfiles)
+1. create a target folder for encrypted files (e.g. ~/readiumlcp/encfiles)
+1. move to $GOPATH (cd $GOPATH)
+1. execute lcpencrypt from the bin subfolder:
+
+Example: 
+` bin/lcpencrypt -input "~/epubfiles/epub31.epub" -contentid epub31 -output "~/readiumlcp/encfiles/epub31.lcp.epub" `
