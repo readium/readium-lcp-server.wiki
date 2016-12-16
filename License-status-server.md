@@ -1,0 +1,176 @@
+# In brief
+
+The License status server stores, for each license, a its ID, its status, the date of last update of the license rights (in the case of a loan return or extension), the date of last update of the status, plus a sequence of past events. Each event is made of an event type, timestamp, originating device identifier and name.
+
+The License Status server exposes several REST API methods:
+
+Public methods (accessible from the web)
+* Return a license status document
+* Process a device registration
+* Process a lending return
+* Process a lending renewal
+
+Private methods (authentication required)
+* Create a license status document
+* Filter licenses
+* List all registered devices for a given licence
+* Revoke/cancel a license
+
+From the user device, the registration workflow is as follows:
+1. The user makes a transaction;
+1. He gets a license;
+1. Each time he opens the publication, if the license contains a link to a status document and the device is online, then the status document is requested;
+1. If the device wasn’t registered before for this license and if the status document contains an registration link, then the device calls the registration link;
+1. As per the specification, if the server rejected the registration, the device must not let the user open the book before a successful attempt is made. It should store a positive result;
+1. If the license was updated (test of a timestamp in the status document), the device downloads the updated license. 
+
+# API
+
+## Notify a license status document
+
+__Private method.__
+
+This method is called by the License Server after generation of a license. The complete license is provided as a payload; the Status Server then extracts the information it needs from the license structure. 
+
+**PUT \<LSDbaseURL>/licenses**
+
+Payload: {license} (json).
+
+__Return:__ 
+* 201: created
+* 400 (bad request) The license structure is malformed.
+* 5xx: internal error
+
+## Return a license status document
+
+The method generates and returns a license status document, using a license identifier as key.
+
+**GET \<LSDbaseURL>/licenses/\<license_id>/status**
+
+__Return:__ 
+* 200 + the requested license status: ok
+* 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
+
+## Process a device registration
+
+Activate a device for a given license.
+ 
+Any certified device MUST call this method the first time it processes an LCP license, and SHOULD store a positive answer.
+
+**POST \<LSDbaseURL>/licenses/\<license_id>/register{?id,name}**
+
+__Return:__
+* 200+ the updated license status: ok
+* 400 (bad request) Your device could not be registered properly
+* Probable causes:
+* The license has been revoked
+* The identifier is badly formatted
+* The name is too long
+* 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
+* 5xx (internal error) An unexpected error has occurred.
+
+## Process a lending return
+
+The method checks that the calling device is activated, then modifies the end date associated with the given license; it will be set to “now”. This method calls the “rights” method of the LCP server.
+
+**PUT \<LSDbaseURL>/licenses/\<license_id>/return{?id, name}**
+
+__Return:__
+* 200 + the updated license status: ok
+* 400 (bad request) Your publication could not be returned properly. 
+* 403 (rejected) Your publication has already been returned before.
+* 403 (rejected) Your publication has already expired.
+* 404 (not found) This license does not exist in the database.
+* 5xx (internal error) An unexpected error has occurred.
+
+## Process a lending renewal
+
+The method checks that the calling device is activated, then modifies the end date associated with the license.This method call the “rights” method of the LCP server.
+
+**PUT \<LSDbaseURL>/licenses/\<license_id>/renew{?end,id, name}**
+
+__Return:__
+* 200+ the updated license status: ok
+* 400 (bad request) Your publication could not be renewed properly.
+* 403 (rejected) Incorrect renewal period, your publication could not be renewed.
+* 404 (not found) This license does not exist in the database.
+* 5xx (internal error)  An unexpected error has occurred.
+
+__Note:__ in the absence of the end parameter in the request, the default number of days found in the configuration file will be used (). In there is none, an internal error is sent back with a message “No default renew period (parameter renew-days) found in the configuration file.”.
+
+## List licenses with a filter 
+
+__Private method.__
+
+This method returns a sequence of license statuses, in their id order. 
+
+It is used to filter the licenses that have been used by a large number of devices. The devices parameter represents the minimum number of devices. 
+
+The pagination mechanism is based on the Link headers RFC (https://tools.ietf.org/html/rfc5988 ) and the Github pagination syntax (https://developer.github.com/v3/#pagination). 
+
+Partial license statuses are returned, e.g.:
+
+```
+{
+  "id": "234-5435-3453-345354",
+  "status": "active",
+  "message": "Your license is currently active and has been used on at least one device.",
+  "updated": {
+    "license": "2014-08-05T00:00:00Z",
+    "status": "2014-08-08T00:00:00Z"
+  },
+  "device_count": "100"
+ }
+```
+
+**GET \<LSDbaseURL>/licenses{?devices, page, per_page}**
+
+__Return:__ 
+* 200 + the requested array of partial licenses: ok
+* 401: unauthorized
+* 400: bad request; the devices boundary or pagination parameters are wrong 
+* 5xx: internal error
+
+Example: http://lsdserver.my.org/licenses?devices=100&page=2
+
+## List all registered devices for a given license
+
+__Private method.__
+
+Gives data to the provider (and publisher) about the use of a given license.
+
+**GET \<LSDbaseURL>/licenses/<license_id>/registered**
+
+__Return:__
+* 200 + {license-id, [{device-id, device-name, date-time}]} (json): ok
+* 401: unauthorized (type http://readium.org/license-status-document/error/unauthorized)
+* 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
+* 5xx: internal error (type http://readium.org/license-status-document/error/server)
+
+## Revoke/cancel a license 
+
+__Private method.__
+
+The methods revokes (after use) or cancel (before use) a license by sending a partial license status document, containing the new status and a message indicating why the status is being changed.
+A 'cancel' command returns a 400 error if the current status is not 'ready' and 'revoke' returns an error if the current status is not 'active'.
+
+The LSD server internally calls the LCP server and updates the expiration time to “now”. 
+
+**PATCH \<LSDbaseURL>/licenses/\<license_id>/status**
+
+Payload: {license-status} (json)
+
+__Return:__
+* 200: ok
+* 400 (bad request) The new status is not compatible with current status.
+* 401: unauthorized (type http://readium.org/license-status-document/error/unauthorized)
+* 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
+* 5xx: internal error (type http://readium.org/license-status-document/error/server)
+
+Sample partial license status document:
+```
+{
+  "status": "revoked",
+  "message": "Your license has been revoked because it has been used on 589 devices in less than a week.",
+}
+```
