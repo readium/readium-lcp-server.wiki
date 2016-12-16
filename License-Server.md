@@ -130,7 +130,7 @@ The following data will be added to the returned license:
 * The link to the status document
 * A signature 
 
-__Notes: __
+__Notes:__
 * Licenses are generated to be served as .lcpl file, i.e. outside of their associated publication; this is why the link to the publication is provided. 
 * The use of License Status Documents is not mandatory for license providers; providers may choose to setup a License Status Server and include a link to status documents, or not.
 
