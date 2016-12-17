@@ -59,7 +59,7 @@ The provider frontend passes the following  arguments:
 * The user passphrase and corresponding hint, for this publication,
 * The user rights, to be included in the license.  
 
-**POST \<LCPbaseURL\>/contents/\<content_id\>/licenses**
+**POST \<LCPbaseURL>/contents/\<content_id>/licenses**
 
 Payload: {partial license} (json)
 
@@ -138,7 +138,7 @@ __Notes:__
 
 This method generates a license from the data resulting from a user transaction on the provider frontend, and embeds the license in the encrypted publication. 
 
-The resulting file must be copied by the frontend to a Web accessible location, for download from an LCP compliant reading system. This cached file should stay accessible for a certain time, e.g. one month, depending the business model of the provider.
+The resulting stream is returned to the frontend. The frontend may return the stream directly to the user for direct download, or save it as a file in a Web accessible location, and present to the user a a "download" button.
 
 **POST \<LCPbaseURL>/contents/\<content_id>/publications**
 
@@ -210,7 +210,7 @@ Sample partial license returned by the list request:
 
 This method returns a sequence of partial licenses, in ante-chronological order (on date of issue). 
 
-**GET \<LCPbaseURL>/contents/\<content-id>/licenses{page?, per_page?}**
+**GET \<LCPbaseURL>/contents/\<content_id>/licenses{page?, per_page?}**
 
 __Return:__
 * 200 + the requested array of licenses: ok
