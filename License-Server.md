@@ -246,7 +246,7 @@ Sample partial license:
 {
   "rights": {
     "end": "2016-11-20T11:30:00+01:00"
-  },
+  }
 }
 ```
 
