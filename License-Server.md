@@ -142,7 +142,7 @@ The resulting stream is returned to the frontend. The frontend may return the st
 
 **POST \<LCPbaseURL>/contents/\<content_id>/publications**
 
-Payload: {license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
+Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
 
 __Return:__
 * 201+ the licensed publication: Created
