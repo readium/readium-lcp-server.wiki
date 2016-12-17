@@ -138,7 +138,7 @@ __Notes:__
 
 This method generates a license from the data resulting from a user transaction on the provider frontend, and embeds the license in the encrypted publication. 
 
-The resulting stream is returned to the frontend. The frontend may return the stream directly to the user for direct download, or save it as a file in a Web accessible location, and present to the user a a "download" button.
+The resulting stream is returned to the frontend. The frontend may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
 
 **POST \<LCPbaseURL>/contents/\<content_id>/publications**
 
