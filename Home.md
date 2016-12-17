@@ -18,6 +18,8 @@ The following diagram illustrates the interactions between the different modules
 
 [[https://edrlab.org/public/img/LCP-server-process-diagram.png|alt=LCP server process diagram]]
 
+To get more details about the interactions shown in this process diagram, you'll find useful to check the associated [[sequence diagrams|Sequence diagrams]].
+
 Detailed documentation
 =========================
 Just follow the links on the right column menu.
