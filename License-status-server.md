@@ -62,10 +62,10 @@ Any certified device MUST call this method the first time it processes an LCP li
 __Return:__
 * 200+ the updated license status: ok
 * 400 (bad request) Your device could not be registered properly
-* Probable causes:
-* The license has been revoked
-* The identifier is badly formatted
-* The name is too long
+ * Probable causes:
+  * The license has been revoked
+  * The identifier is badly formatted
+  * The name is too long
 * 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
 * 5xx (internal error) An unexpected error has occurred.
 
