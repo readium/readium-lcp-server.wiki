@@ -6,7 +6,7 @@ The Test Frontend presents three interfaces:
  * Publications
  * Customers
 * A Web interface that allows a customer to acquire a publication and fetch a newly generated license or a protected publication.
-* A REST API that allows a client app to fetch an (updated) existing license
+* A REST API that allows a client app to fetch an (up to date) existing license
 
 For each publication, the frontend stores:
 * Identifier
@@ -16,7 +16,7 @@ For each customer, the frontend stores:
 * Identifier
 * Email 
 * Name
-* Passphrase
+* Hash of the passphrase
 
 ### Acquisition process
 
