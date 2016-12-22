@@ -169,6 +169,22 @@ __Return:__
 * 200 + the requested license: ok
 * 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
 
+
+## Fetch an existing licensed publication 
+
+This method returns a licensed publication, using its license identifier as key.
+
+The resulting stream is returned to the frontend. The frontend may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
+
+**POST \<LCPbaseURL>/licenses/\<license_id>/publication**
+
+Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
+
+__Return:__
+* 200+ the licensed publication: ok
+* 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
+
+
 ## List licenses 
 
 This method returns a sequence of partial licenses, in ante-chronological order (on date of issue). 
