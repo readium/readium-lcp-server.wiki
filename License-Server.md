@@ -149,7 +149,7 @@ __Return:__
 * 400 Bad request 
 * 404 Content not found (type http://readium.org/licensed-content-protection/error/notfound)
 
-## Get an existing license
+## Fetch an existing license
 
 This method returns a license, using its identifier as key.
 
