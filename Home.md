@@ -6,11 +6,11 @@ Global Architecture
 ===================
 
 The open-source server software is split in three parts:
-* Encryption tool: a command line utility for content encryption
-* License Server: a backend server module for LCP license generation and content identification service
-* License Status Server: a frontend server module for LCP license status generation, device activation, lending return or renewal.
+* __Encryption tool__: a command line utility for content encryption
+* __License Server__: a backend server module for LCP license generation and content identification service
+* __License Status Server__: a frontend server module for LCP license status generation, device activation, lending return or renewal.
 
-In order to facilitate testing, we also provide a _test frontend_ server module and its Angular.js client, which mimic what a commercial frontend should implement in order to handle ebook acquisitions and license generation requests.
+In order to facilitate testing, we also provide a __Test frontend__ server module and its Angular.js client, which mimic what a commercial frontend should implement in order to handle ebook acquisitions and license generation requests.
 
 Interactions between the different modules
 ====================
