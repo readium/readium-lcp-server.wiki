@@ -11,8 +11,8 @@ The License server exposes several __private__ REST API methods:
 * Generate and fetch a license
 * Generate and fetch a licensed publication
 * Update the rights associated with a license
-* Get a set of licenses
-* Get a license
+* List licenses
+* Update a license
 
 # API 
 
