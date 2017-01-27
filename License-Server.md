@@ -71,7 +71,7 @@ The payload MUST contain the following json properties:
 * user_key: an object with 3 properties: 
  * text_hint: the hint proposed by the provider to the user for selecting its passphrase. 
  * algorithm: the URI of the hashing algorithm.
- * value: a custom json property added to the partial license. Warning: it is not part of the LCP specification. It contains the hashed value of the user passphrase, base 64 encoded (with a fixed size of 64 bytes as long as the sha256 algorithm is used by the encryption profile). 
+ * value: a custom json property added to the partial license. Warning: it is not part of the LCP specification. It contains the hashed value of the user passphrase (with a fixed size of 64 bytes as long as the sha256 algorithm is used by the encryption profile). 
 * rights: the set of rights associated with the license.
 
 The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server. 
