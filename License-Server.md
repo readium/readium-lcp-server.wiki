@@ -71,7 +71,7 @@ The payload MUST contain the following json properties:
 * user_key: an object with 3 properties: 
  * text_hint: the hint proposed by the provider to the user for selecting its passphrase. 
  * algorithm: the URI of the hashing algorithm.
- * user_hash: a specific json property added to the user_key object: the hashed string value of the passphrase requested for opening the licensed publication, base64 encoded, therefore with a fixed size of 64 bytes when the sha256 algorithm is used. 
+ * value: a custom json property added to the partial license. Warning: it is not part of the LCP specification. It contains the hashed value of the user passphrase, base 64 encoded (with a fixed size of 64 bytes as long as the sha256 algorithm is used by the encryption profile). 
 * rights: the set of rights associated with the license.
 
 The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server. 
@@ -79,7 +79,7 @@ The payload MAY contain other license properties, which will be included in the 
 The following data will be stored in the database:
 * The provider identifier
 * The user identifier
-* The user key information (hint, hash and algorithm)
+* The user key information (hint, hash value and algorithm)
 * The rights associated with the license (print, copy, start, end)
 
 The date of issue of the license will be added to the database after the license has been generated.
@@ -98,7 +98,7 @@ Sample partial license:
   "encryption": {
    "user_key": {
     "text_hint": "Enter the email address which authentifies you on imaginaryebookretailer",
-    "user_hash": "a23234abcd",
+    "value": "2f9beffa3d2b524d3ace53410177e924e640bf83b002099b6802634cd0f04d70",
     "algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"
     }
   },
@@ -118,7 +118,7 @@ __Return:__
 __Processing of the partial license__
 
 The following data will be deleted from the structure before the license is returned to the sender:
-* The user key hash 
+* The user key custom value property 
 
 The following data will be added to the returned license:
 * The license identifier
@@ -241,7 +241,7 @@ This method can force the update of the information stored in the License Server
 * The license issue date
 * The licence passphrase hint
 * The user identifier
-* The user key hash
+* The user key hash value
 * The user key hash algorithm
 
 It is usually called from the License Status server (for lending return or renewal), and in this case only contains a rights object.
