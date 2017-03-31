@@ -2,6 +2,9 @@ Welcome to the readium-lcp-server wiki!
 
 In this Wiki, you'll find some How To guidelines and the specification of the REST API of the License server and the License Status server.
 
+Daily communication will be handled via a "lcp" channel on the Readium Slack (https://readium.slack.com). 
+You can get an invite for the Readium Slack using http://readium-slack.herokuapp.com/ , and the lcp channel is public.
+
 Global Architecture
 ===================
 
