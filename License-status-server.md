@@ -99,7 +99,7 @@ __Return:__
 __Note 1:__ in the absence of the end parameter in the request, the default number of additional days (renew_days) found in the configuration file will be used. In there is none, an internal error is sent back with a message “No default renew period (parameter renew-days) found in the configuration file.”.
 __Note 2:__ the potential rights end parameter is initialized at the time the license is added to the LSD server. The corresponding number of days is the max value between a/ the value of renting_days in the configuration file and b/ the number of days passed as the "end" parameter of the method. If means that if renting_days is lower than end, no renewal is possible (potential_rights_end equals the initial end of the loan).  
 
-## List licenses with a filter 
+## List licenses statuses with a filter 
 
 __Private method.__
 
