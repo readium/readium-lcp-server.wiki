@@ -140,7 +140,9 @@ This method generates a license from the data resulting from a user transaction 
 
 The resulting stream is returned to the frontend. The frontend may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
 
-**POST \<LCPbaseURL>/contents/\<content_id>/publications**
+**POST \<LCPbaseURL>/contents/\<content_id>/publication**
+
+erratum: the method was ending with .../publications, a typo, until 20/10/2017.
 
 Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
 
