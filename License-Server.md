@@ -59,7 +59,9 @@ The provider frontend passes the following  arguments:
 * The user passphrase and corresponding hint, for this publication,
 * The user rights, to be included in the license.  
 
-**POST \<LCPbaseURL>/contents/\<content_id>/licenses**
+**POST \<LCPbaseURL>/contents/\<content_id>/license**
+
+erratum: the method was ending with .../licenses until 20/10/2017.
 
 Payload: {partial license} (json)
 
