@@ -56,7 +56,7 @@ This method generates a license from the data resulting from a user transaction 
 The provider frontend passes the following  arguments:
 * The location of the encrypted publication (the product acquired by a user must have been matched with the proper protected content location),
 * The user information the provider wants to embed in the license,
-* The user passphrase and corresponding hint, for this publication,
+* The user (hashed) passphrase and corresponding hint
 * The user rights, to be included in the license.  
 
 **POST \<LCPbaseURL>/contents/\<content_id>/license**
@@ -81,7 +81,7 @@ The payload MAY contain other license properties, which will be included in the 
 The following data will be stored in the database:
 * The provider identifier
 * The user identifier
-* The user key information (hint, hash value and algorithm)
+* The user key information (hint, hashed value and algorithm)
 * The rights associated with the license (print, copy, start, end)
 
 The date of issue of the license will be added to the database after the license has been generated.
@@ -120,7 +120,7 @@ __Return:__
 __Processing of the partial license__
 
 The following data will be deleted from the structure before the license is returned to the sender:
-* The user key custom value property 
+* The custom user key value property 
 
 The following data will be added to the returned license:
 * The license identifier
@@ -160,7 +160,7 @@ This method returns a license, using its identifier as key.
 The provider frontend passes the following arguments:
 * The location of the encrypted publication (the product acquired by a user must have been matched with the proper encrypted content location),
 * The user information the provider wants to embed in the license,
-* The user passphrase and corresponding hint, for this publication,
+* The user (hashed) passphrase and corresponding hint,
 * The user rights, to be included in the license.  
 
 **POST \<LCPbaseURL>/licenses/\<license_id>**
@@ -182,7 +182,7 @@ The resulting stream is returned to the frontend. The frontend may return the st
 
 **POST \<LCPbaseURL>/licenses/\<license_id>/publication**
 
-Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
+Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for fetching licenses. 
 
 __Return:__
 * 200+ the licensed publication: ok
@@ -210,9 +210,9 @@ Example: http://lcpserver.my.org/licenses?page=2&per_page=50
 Sample partial license returned by the list request:
 ```
 {
-    	  "id": "e698a7-7f34-49e7-8aae-4378ecb1d5ff",
-	  "issued": "2016-11-04T01:08:15+01:00",
-  	  "updated": "2016-11-04T01:09:15+01:00",
+  "id": "e698a7-7f34-49e7-8aae-4378ecb1d5ff",
+  "issued": "2016-11-04T01:08:15+01:00",
+  "updated": "2016-11-04T01:09:15+01:00",
   "provider": "http://www.imaginaryebookretailer.com",
   "user": {
     "id": "d9f298a7-7f34-49e7-8aae-4378ecb1d597",
@@ -243,10 +243,10 @@ This method can force the update of the information stored in the License Server
 * the rights associated with a license
 * The license provider
 * The license issue date
-* The licence passphrase hint
 * The user identifier
-* The user key hash value
-* The user key hash algorithm
+* The passphrase hint
+* The passphrase hashed value
+* The passphrase hash algorithm
 
 It is usually called from the License Status server (for lending return or renewal), and in this case only contains a rights object.
 
