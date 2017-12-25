@@ -157,9 +157,11 @@ __Return:__
 
 This method returns a license, using its identifier as key.
 
-The provider frontend passes the following arguments:
-* The user (hashed) passphrase and corresponding hint,  
-* The user information the provider wants to embed in the license,
+The provider frontend passes the following user information:
+* identifier
+* (hashed) passphrase, 
+* hint,  
+* any user information the provider wants to embed in the license.
 
 **POST \<LCPbaseURL>/licenses/\<license_id>**
 
