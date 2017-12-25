@@ -81,7 +81,7 @@ The payload MAY contain other license properties, which will be included in the 
 The following data will be stored in the database:
 * The provider identifier
 * The user identifier
-* The user key information (hint, hashed value and algorithm)
+* The content identifier
 * The rights associated with the license (print, copy, start, end)
 
 The date of issue of the license will be added to the database after the license has been generated.
@@ -158,10 +158,8 @@ __Return:__
 This method returns a license, using its identifier as key.
 
 The provider frontend passes the following arguments:
-* The location of the encrypted publication (the product acquired by a user must have been matched with the proper encrypted content location),
+* The user (hashed) passphrase and corresponding hint,  
 * The user information the provider wants to embed in the license,
-* The user (hashed) passphrase and corresponding hint,
-* The user rights, to be included in the license.  
 
 **POST \<LCPbaseURL>/licenses/\<license_id>**
 
