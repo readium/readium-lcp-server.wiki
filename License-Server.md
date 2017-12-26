@@ -254,10 +254,8 @@ It is usually called from the License Status server (for lending return or renew
 
 Payload: {partial-license} (json). The licence structure is a partial LCP license document. All fields listed above are updated if present in the source partial license.
 
-The input partial license is merged with the content of the database, and the result is returned to the caller.  
-
 __Return:__
-* 200: ok + the updated license: ok
+* 200: ok 
 * 400 (bad request) The partial license is malformed (type http://readium.org/licensed-content-protection/error/malformed)
 * 404 (not found) The license does not exist in the database (type http://readium.org/licensed-content-protection/error/notfound)
 
