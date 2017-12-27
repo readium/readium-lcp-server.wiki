@@ -240,13 +240,9 @@ __Return:__
 ## Update a license
 
 This method can force the update of the information stored in the License Server database, I.e. 
-* the rights associated with a license
 * The license provider
-* The license issue date
 * The user identifier
-* The passphrase hint
-* The passphrase hashed value
-* The passphrase hash algorithm
+* the rights associated with a license
 
 It is usually called from the License Status server (for lending return or renewal), and in this case only contains a rights object.
 
