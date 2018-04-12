@@ -26,7 +26,7 @@ From the user device, the registration workflow is as follows:
 
 # API
 
-## Notify a license status document
+## Notify of a new license
 
 __Private method.__
 
