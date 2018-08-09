@@ -61,7 +61,7 @@ The provider frontend passes the following  arguments:
 
 **POST \<LCPbaseURL>/contents/\<content_id>/license**
 
-erratum: the method was ending with .../licenses until 20/10/2017.
+**Erratum**: the method was ending with .../licenses until 20/10/2017.
 
 **Payload**: {partial license} (json)
 
@@ -78,7 +78,7 @@ The payload MUST contain the following json properties:
 
 **Calculating `hexvalue`**: A server should never directly store the user passphrases, which are personal info, but rather hashed values, as hex-encoded strings. For instance the passphrase "123 456" becomes "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494" when hashed using the sha256 algorithm (just try with [this online tool](https://passwordsgenerator.net/sha256-hash-generator/)). hexvalue is simply the result of the hash calculation, as an hex-encoded string.
 
-**Calculating `value`**: This property, alternative to `hexvalue`, is only kept for backward compatibility with the initial version of the API. From the hashed value of the passphrase, expressed as an hex-encoded string, calculate a byte array (32-bytes / 256-bits binary buffer); for instance, "4981AA..." becomes [49, 81, 170, ...]. The expected value is the Base64 encoding of this byte array (a base64 conversion is usually implicitly applied to byte arrays when converted to json structures). 
+**Calculating `value`**: This property, alternative to `hexvalue`, is only kept for backward compatibility with the initial version of the API. From the hashed value of the passphrase, expressed as an hex-encoded string, calculate a byte array (32-bytes / 256-bits binary buffer); for instance, "4981AA..." becomes [49, 81, 170, ...]. The expected value is the Base64 encoding of this byte array (a base64 conversion is usually implicitly applied to byte arrays when converted to json structures). More info can be found in [this issue](https://github.com/readium/readium-lcp-server/issues/179).
 
 **Extensibility**: The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server. 
 
