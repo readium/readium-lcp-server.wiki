@@ -72,13 +72,13 @@ The payload MUST contain the following json properties:
 * `user`: the user information which must appear in the license, in clear, plus the optional array of fields that must be encrypted by the License Server;
 * `user_key`: an object with 3 properties: 
  1. `text_hint`: the hint proposed by the provider to the user for selecting its passphrase. 
- 2. `hexvalue` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
+ 2. `hex_value` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
  3. `algorithm`: the URI of the hashing algorithm used for calculating the above value.
 * `rights`: the set of rights associated with the license.
 
-**Calculating `hexvalue`**: A server should never directly store the user passphrases, which are personal info, but rather hashed values, as hex-encoded strings. For instance the passphrase "123 456" becomes "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494" when hashed using the sha256 algorithm (just try with [this online tool](https://passwordsgenerator.net/sha256-hash-generator/)). hexvalue is simply the result of the hash calculation, as an hex-encoded string.
+**Calculating `hex_value`**: A server should never directly store the user passphrases, which are personal info, but rather hashed values, as hex-encoded strings. For instance the passphrase "123 456" becomes "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494" when hashed using the sha256 algorithm (just try with [this online tool](https://passwordsgenerator.net/sha256-hash-generator/)). hex_value is simply the result of the hash calculation, as an hex-encoded string.
 
-**Calculating `value`**: This property, alternative to `hexvalue`, is only kept for backward compatibility with the initial version of the API. From the hashed value of the passphrase, expressed as an hex-encoded string, calculate a byte array (32-bytes / 256-bits binary buffer); for instance, "4981AA..." becomes [49, 81, 170, ...]. The expected value is the Base64 encoding of this byte array (a base64 conversion is usually implicitly applied to byte arrays when converted to json structures). More info can be found in [this issue](https://github.com/readium/readium-lcp-server/issues/179).
+**Calculating `value`**: This property, alternative to `hex_value`, is only kept for backward compatibility with the initial version of the API. From the hashed value of the passphrase, expressed as an hex-encoded string, calculate a byte array (32-bytes / 256-bits binary buffer); for instance, "4981AA..." becomes [49, 81, 170, ...]. The expected value is the Base64 encoding of this byte array (a base64 conversion is usually implicitly applied to byte arrays when converted to json structures). More info can be found in [this issue](https://github.com/readium/readium-lcp-server/issues/179).
 
 **Extensibility**: The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server. 
 
@@ -105,7 +105,7 @@ The only data stored into the License server database are:
   "encryption": {
    "user_key": {
     "text_hint": "Enter the email address which authentifies you on imaginaryebookretailer",
-    "value": "2f9beffa3d2b524d3ace53410177e924e640bf83b002099b6802634cd0f04d70",
+    "hex_value": "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494",
     "algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"
     }
   },
