@@ -63,32 +63,37 @@ The provider frontend passes the following  arguments:
 
 erratum: the method was ending with .../licenses until 20/10/2017.
 
-Payload: {partial license} (json)
+**Payload**: {partial license} (json)
 
 The payload structure is a partial LCP license document, which will be completed by the License Server. 
 
 The payload MUST contain the following json properties:
-* provider: a URI that identifies the provider in an unambiguous way;
-* user: the user information which must appear in the license, in clear, plus the optional array of fields that must be encrypted by the License Server;
-* user_key: an object with 3 properties: 
- 1. text_hint: the hint proposed by the provider to the user for selecting its passphrase. 
- 2. algorithm: the URI of the hashing algorithm.
- 3. value: a custom json property added to the partial license. Warning: it is not part of the LCP specification. It contains the hashed value of the user passphrase in hexadecimal string format (i.e. 64 bytes as long as the sha256 algorithm is used by the encryption profile). 
-* rights: the set of rights associated with the license.
+* `provider`: a URI that identifies the provider in an unambiguous way;
+* `user`: the user information which must appear in the license, in clear, plus the optional array of fields that must be encrypted by the License Server;
+* `user_key`: an object with 3 properties: 
+ 1. `text_hint`: the hint proposed by the provider to the user for selecting its passphrase. 
+ 2. `hexvalue` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
+ 3. `algorithm`: the URI of the hashing algorithm used for calculating the above value.
+* `rights`: the set of rights associated with the license.
 
-The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server. 
+**Calculating `hexvalue`**: A server should never directly store the user passphrases, which are personal info, but rather hashed values, as hex-encoded strings. For instance the passphrase "123 456" becomes "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494" when hashed using the sha256 algorithm (just try with [this online tool](https://passwordsgenerator.net/sha256-hash-generator/)). hexvalue is simply the result of the hash calculation, as an hex-encoded string.
 
-The following data will be stored in the database:
+**Calculating `value`**: This property, alternative to `hexvalue`, is only kept for backward compatibility with the initial version of the API. From the hashed value of the passphrase, expressed as an hex-encoded string, calculate a byte array (32-bytes / 256-bits binary buffer); for instance, "4981AA..." becomes [49, 81, 170, ...]. The expected value is the Base64 encoding of this byte array (a base64 conversion is usually implicitly applied to byte arrays when converted to json structures). 
+
+**Extensibility**: The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server. 
+
+**Storage**: No personal data is stored in the License server database.
+
+The only data stored into the License server database are:
 * The provider identifier
 * The user identifier
 * The content identifier
 * The rights associated with the license (print, copy, start, end)
-
-The date of issue of the license will be added to the database after the license has been generated.
-
-The links that will be included in the completes license are specified in the ‘license’ section of the configuration file (as templated links), not in the partial license. 
+* The date of issue of the license, added after the license has been generated.
  
-Sample partial license:
+**Links**: The links that will be included in the complete license are specified in the `license` section of the configuration file (as templated links), not in the partial license. 
+ 
+**Sample partial license**:
 ```
 {
   "provider": "http://www.imaginaryebookretailer.com",
