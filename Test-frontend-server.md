@@ -30,7 +30,7 @@ The user can then sideload the file to a Readium LCP compliant reading system.
 
 ## Fetch an existing license
 
-**GET \<FrontBaseURL>/licenses/api/v1/\<license_id>**
+**GET \<FrontBaseURL>/api/v1/licenses/\<license_id>**
 
 __Return:__
 * 200 + {license} (json): ok
@@ -42,7 +42,7 @@ This method calls the License Server with a request for an existing license.
 
 ## Fetch an existing licensed publication
 
-**GET \<FrontBaseURL>/licenses/api/v1/\<license_id>/publication**
+**GET \<FrontBaseURL>/api/v1/licenses/\<license_id>/publication**
 
 __Return:__
 * 200 + licensed publication (EPUB): ok
