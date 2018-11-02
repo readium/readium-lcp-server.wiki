@@ -28,7 +28,7 @@ __The software:__
   * protected-content-length: size of the encrypted content
   * protected-content-sha256: hash of the encrypted content
 
-* Optionally, sends a notification to the “lcpsv” server, using PUT on <lcpsv>/content/<content-id> with the preceding json structure as payload.
+* Optionally, sends a notification to the “lcpsv” server, using PUT on <lcpsv>/content/<content-id> with the preceding json structure as payload. See[ the corresponding License Server API method](https://github.com/readium/readium-lcp-server/wiki/License-Server#store-the-data-resulting-from-an-external-encryption)
 
 In case of error, stdout still contains a json struct with an error message, but stderr contains only the error message in plain text.
 
