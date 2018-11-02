@@ -21,13 +21,12 @@ __The software:__
 * Encrypts the source content, exits on error if the process aborts.
 * Uploads the protected epub file to the target location (protected-content-location), exits on error if the process aborts.  
 * Sends a json struct to stdout, with the following json data:
-
- * content-id: content identifier 
- * content-encryption-key: content encryption key
- * protected-content-location: location of the protected content in the file system
- * protected-content-length: size of the protected content
- * protected-content-sha256: hash of the protected content
- * protected-content-disposition: filename of the output parameter, or if missing the input parameter.
+  * content-id: content identifier 
+  * content-encryption-key: content encryption key
+  * protected-content-location: location of the protected content in the file system
+  * protected-content-length: size of the protected content
+  * protected-content-sha256: hash of the protected content
+  * protected-content-disposition: filename of the output parameter, or if missing the input parameter.
 
 * Optionally, sends a notification to the “lcpsv” server, using PUT on <lcpsv>/content/<content-id> with the preceding json structure as payload.
 
