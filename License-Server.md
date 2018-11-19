@@ -54,10 +54,10 @@ __Return:__
 This method generates a license from the data resulting from a user transaction on the provider frontend. 
 
 The provider frontend passes the following  arguments:
-* The location of the encrypted publication (the product acquired by a user must have been matched with the proper protected content location),
-* The user information the provider wants to embed in the license,
-* The user (hashed) passphrase and corresponding hint
-* The user rights, to be included in the license.  
+* The provider identifier (a URL),
+* User information the provider wants to embed in the license (id, name, email; optional),
+* The (hashed) passphrase and corresponding user hint
+* The rights the user gets on the content.  
 
 **POST \<LCPbaseURL>/contents/\<content_id>/license**
 
