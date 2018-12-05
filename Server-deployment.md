@@ -2,8 +2,9 @@
 
 As discussed in the Readium #lcp Slack channel: https://readium.slack.com/messages/C0B702M0B/
 
-* HTTPS reverse proxy (SSL layer on top of the unsecure localhost Go server instances)
-* 
+* HTTPS reverse proxy (SSL layer on top of the unsecure localhost Go server instances, i.e. LCP, LSD, frontend, etc. running on different ports)
+* HTTP route for static file hosting (i.e. repository of encrypted publications, without injected LCP license `META-INF/license.lcpl`)
+* HTTP port number redirection (optional URL path syntax)
 
 ## Nginx
 
