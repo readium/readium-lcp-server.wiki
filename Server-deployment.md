@@ -80,9 +80,9 @@ This redirects the port number expressed as a URL path segment (e.g. `domain.org
 
 (lcpserver and lsdserver all run from the same machine)
 
-# 65.65.65.65 - server IP
+* server IP: 65.65.65.65
+* server domain: backend.example.com
 
-# backend.example.com - server URL
 ```
 <VirtualHost *:80>
 
