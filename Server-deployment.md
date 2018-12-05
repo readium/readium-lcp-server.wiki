@@ -14,6 +14,8 @@ Example config:
 
 `/etc/nginx/sites-enabled/my.domain.org`
 
+HTTPS reverse proxy (SSL layer on top of the unsecure localhost Go server instances, i.e. LCP, LSD, frontend, etc. running on different ports):
+
 ```
 server {
  listen 80;
@@ -50,7 +52,7 @@ server {
 }
 ```
 
-HTTP route for static file hosting (i.e. encrypted publications, without injected LCP license `META-INF/license.lcpl`):
+HTTP route for static file hosting (i.e. repository of encrypted publications, without injected LCP license `META-INF/license.lcpl`):
 
 ```
  location ~ /files/([0-9a-f-]*) {
@@ -60,7 +62,7 @@ HTTP route for static file hosting (i.e. encrypted publications, without injecte
 
 This route corresponds to the `publication: "http://127.0.0.1:8989/contents/{publication_id}"` field in the YAML configuration, see: https://github.com/readium/readium-lcp-server/blob/master/README.md#configuration
 
-Optionally, port number handling (URL path segment):
+HTTP port number redirection (optional URL path syntax):
 
 ```
  location /url-path {
@@ -72,7 +74,7 @@ Optionally, port number handling (URL path segment):
  }
 ```
 
-This redirects the port number expressed as a URL path segment (e.g. `domain.org/8801/rest/of/the/url/path` to the actual IP+port address), and the `/url-path` location I gave as an example (i.e. URL rewrite) is ficticious. In a real-world example based on the README ( https://github.com/readium/readium-lcp-server/blob/master/README.md ), the location would more likely be `/api`, e.g. `license_link_url: "http://127.0.0.1:8991/api/v1/licenses/{license_id}"`
+This redirects the port number expressed as a URL path segment (e.g. `domain.org/8801/rest/of/the/url/path`) to the actual IP+port address). The `/url-path` location for the URL rewrite is ficticious. In a real-world example based on the README ( https://github.com/readium/readium-lcp-server/blob/master/README.md ), the location would more likely be `/api`, e.g. `license_link_url: "http://127.0.0.1:8991/api/v1/licenses/{license_id}"`
 
 ## Apache
 
