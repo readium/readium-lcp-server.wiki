@@ -170,3 +170,15 @@ iptables -A INPUT -p tcp --dport 8089 -j DROP
 iptables -A INPUT -p tcp --dport 8990 -s 127.0.0.1 -j ACCEPT
 iptables -A INPUT -p tcp --dport 8090 -j DROP
 ```
+
+# Moving from Test to Production mode
+
+After the server is setup and checked internally in "test" mode, after the LCP Terms of Use have been signed, EDRLAb will send some confidential information used to patch the server from "test" mode to "production" mode. 
+
+After this is applied, the provider will give EDRLab access to the server for certification. They are several options; the provide can:
+1/ give access to a pre-preproduction web server where we can select ebooks, acquire and fetch them or their licence. 
+2/ give a direct access to the LCP test frontend where we can to the same
+3/ give a direct access to the License server (which will be hidden later from the web)
+4/ send a pre-defined set of licenses.
+
+Whatever the solution is, EDRLab must get LCP licenses to test all LCP features offered by the server.
