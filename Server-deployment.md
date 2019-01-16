@@ -12,6 +12,12 @@ Encrypted files are created by the LCP Encryption Tool and post-processed (moved
 
 The final storage of encrypted files must be accessible from the Web, which doesn't cause issues because they are encrypted and the content decryption key is hidden in the LCP License Server database (protected from hackers). It can be a network storage (S3?) or the origin access point of a CDN (Content Delivery Network).
 
+# Database deployment
+
+The preferred database for testing purpose is SQLite. But in production mode, it is much better to use a stronger DB like MySQL. 
+
+All db structured are automatically created by the server software only if SQLite is in use. If you move to another db, please init the db structures using the scripts found in the `dbmodel` folder of the project. The next major version of the software will use an ORM and make this initialization easier plus provide support for other databases. 
+
 # Server deployment
 
 You have to take care of different aspects: 
