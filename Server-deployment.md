@@ -1,12 +1,27 @@
+# Integration of the encryption tool
+
+The encryption tool is provided as a command line script in Golang, that you can integrate in any workflow you have at your disposal. It's independent from the other LCP pieces (License Server and Status Server, Frontend test Server). You may even decide to take the open-source codebase and create a Web service out of it, with a REST API: this is your freedom as a developer. 
+
+It's only linked to the License Server via a REST notification it sends after each encryption; this is why you must care about its command line arguments.
+
+# Files 
+
+Master files are un-encrypted EPUB files. They must not be visible from the Web, this is an evidence. The LCP License Server must have access to them. 
+
+Encrypted files are created by the LCP Encryption Tool and post-processed (moved and renamed) by the LCP License Server. Therefore the repository use to store temporary encrypted files must be accessed both from the Encryption Tool (write access) and the LCP License Server (read access) *using the same path*.
+
+The final storage of encrypted files must be accessible from the Web, which doesn't cause issues because they are encrypted and the content decryption key is hidden in the LCP License Server database (protected from hackers). It can be a network storage (S3?) or the origin access point of a CDN (Content Delivery Network).
+
 # Server deployment
 
-As discussed in the Readium #lcp Slack channel: https://readium.slack.com/messages/C0B702M0B/
+You have to take care of different aspects: 
 
-* HTTPS reverse proxy (SSL layer on top of the unsecure localhost Go server instances, i.e. LCP, LSD, frontend, etc. running on different ports)
+* HTTPS reverse proxy (SSL layer on top of the unsecure localhost Go server instances, i.e. LSD, frontend running on different ports)
 * HTTP route for static file hosting (i.e. repository of encrypted publications, without injected LCP license `META-INF/license.lcpl`)
 * HTTP port number redirection (optional URL path syntax)
 
-## Nginx
+## With Nginx
+This is the recommended way of treating these aspects.
 
 https://docs.nginx.com/nginx/admin-guide/security-controls/securing-http-traffic-upstream/
 
@@ -20,7 +35,7 @@ HTTPS reverse proxy (SSL layer on top of the unsecure localhost Go server instan
 server {
  listen 80;
  server_name my.domain.org;
-# http ==> https
+ # http ==> https
  rewrite ^ https://$server_name$request_uri? permanent;
 }
 
@@ -76,9 +91,9 @@ HTTP port number redirection (optional URL path syntax):
 
 This redirects the port number expressed as a URL path segment (e.g. `domain.org/8801/rest/of/the/url/path`) to the actual IP+port address). The `/url-path` location for the URL rewrite is ficticious. In a real-world example based on the README ( https://github.com/readium/readium-lcp-server/blob/master/README.md ), the location would more likely be `/api`, e.g. `license_link_url: "http://127.0.0.1:8991/api/v1/licenses/{license_id}"`
 
-## Apache
+## With Apache
 
-(lcpserver and lsdserver all run from the same machine)
+(hypothesis: lcpserver and lsdserver all run from the same machine)
 
 * server IP: 65.65.65.65
 * server domain: backend.example.com
