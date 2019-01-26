@@ -57,7 +57,11 @@ Activate a device for a given license.
  
 Any certified device MUST call this method the first time it processes an LCP license, and SHOULD store a positive answer.
 
-**POST \<LSDbaseURL>/licenses/\<license_id>/register{?id,name}**
+**POST \<LSDbaseURL>/licenses/\<license_id>/register{?id, name}**
+
+where:
+* id is the device identifier in the form of a UUID
+* name is the device name in the form of a URL-encoded string
 
 __Return:__
 * 200+ the updated license status: ok
@@ -75,6 +79,10 @@ The method checks that the calling device is activated, then modifies the end da
 
 **PUT \<LSDbaseURL>/licenses/\<license_id>/return{?id, name}**
 
+where:
+* id is the device identifier in the form of a UUID
+* name is the device name in the form of a URL-encoded string
+
 __Return:__
 * 200 + the updated license status: ok
 * 400 (bad request) Your publication could not be returned properly. 
@@ -87,7 +95,12 @@ __Return:__
 
 The method checks that the calling device is activated, then modifies the end date associated with the license.This method call the “rights” method of the LCP server.
 
-**PUT \<LSDbaseURL>/licenses/\<license_id>/renew{?end,id, name}**
+**PUT \<LSDbaseURL>/licenses/\<license_id>/renew{?end, id, name}**
+
+where:
+* end is the requested end date and time, in the form of a W3C date-time (YYYY-MM-DDThh:mm:ssTZD)
+* id is the device identifier in the form of a UUID
+* name is the device name in the form of a URL-encoded string
 
 __Return:__
 * 200+ the updated license status: ok
@@ -97,6 +110,7 @@ __Return:__
 * 5xx (internal error)  An unexpected error has occurred.
 
 __Note 1:__ in the absence of the end parameter in the request, the default number of additional days (renew_days) found in the configuration file will be used. In there is none, an internal error is sent back with a message “No default renew period (parameter renew-days) found in the configuration file.”.
+
 __Note 2:__ the potential rights end parameter is initialized at the time the license is added to the LSD server. The corresponding number of days is the max value between a/ the value of renting_days in the configuration file and b/ the number of days passed as the "end" parameter of the method. If means that if renting_days is lower than end, no renewal is possible (potential_rights_end equals the initial end of the loan).  
 
 ## List licenses statuses with a filter 
@@ -104,6 +118,8 @@ __Note 2:__ the potential rights end parameter is initialized at the time the li
 __Private method.__
 
 This method returns a sequence of license statuses, in their id order. 
+
+**GET \<LSDbaseURL>/licenses{?devices, page, per_page}**
 
 It is used to filter the licenses that have been used by a large number of devices. The devices parameter represents the minimum number of devices. 
 
@@ -123,8 +139,6 @@ Partial license statuses are returned, e.g.:
   "device_count": "100"
  }
 ```
-
-**GET \<LSDbaseURL>/licenses{?devices, page, per_page}**
 
 __Return:__ 
 * 200 + the requested array of partial licenses: ok
@@ -152,12 +166,13 @@ __Return:__
 
 __Private method.__
 
-The methods revokes (after use) or cancel (before use) a license by sending a partial license status document, containing the new status and a message indicating why the status is being changed.
+This methods revokes (after use) or cancels (before use) a license by sending a partial license status document, containing the new status and a message indicating why the status is being changed.
+
+**PATCH \<LSDbaseURL>/licenses/\<license_id>/status**
+
 A 'cancel' command returns a 400 error if the current status is not 'ready' and 'revoke' returns an error if the current status is not 'active'.
 
 The LSD server internally calls the LCP server and updates the expiration time to “now”. 
-
-**PATCH \<LSDbaseURL>/licenses/\<license_id>/status**
 
 Payload: {license-status} (json)
 
