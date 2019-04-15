@@ -26,12 +26,12 @@ Payload: it is a json payload structured like:
 
 ```json
 {
-  "content-id" = "<value>",
-  "content-encryption-key" = "<value>",
-  "protected-content-location" = "<value>",
-  "protected-content-length" = "<value>",
-  "protected-content-sha256" = "<value>",
-  "protected-content-disposition" = "<value>"
+  "content-id" : "<value>",
+  "content-encryption-key" : "<value>",
+  "protected-content-location" : "<value>",
+  "protected-content-length" : "<value>",
+  "protected-content-sha256" : "<value>",
+  "protected-content-disposition" : "<value>"
 } 
 ```
 
