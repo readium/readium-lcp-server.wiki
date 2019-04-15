@@ -79,33 +79,34 @@ The payload structure is a partial LCP license document, which will be completed
 
 The payload MUST contain the following json properties:
 * `provider`: a URI that identifies the provider in an unambiguous way;
-* `user`: the user information which must appear in the license, in clear, plus the optional array of fields that must be encrypted by the License Server;
+* `user`: the user information which must appear in the license in clear or encrypted;
 * `user_key`: an object with 3 properties: 
  1. `text_hint`: the hint proposed by the provider to the user for selecting its passphrase. 
  2. `hex_value` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
  3. `algorithm`: the URI of the hashing algorithm used for calculating the above value.
 * `rights`: the set of rights associated with the license.
 
-Example of a partial license: 
+**Sample partial license**:
 
-```json
+``` json
 {
-  "provider": "http://www.edrlab.org",
+  "provider": "http://www.imaginaryebookretailer.com",
   "user": {
-    "id": "da88987e-d012-4173-8c74-64af5f33f838",
-    "email": "test@edrlab.org",
-    "name": "Test User",
+    "id": "d9f298a7-7f34-49e7-8aae-4378ecb1d597",
+    "email": "user@mymail.com",
     "encrypted": ["email"]
   },
   "encryption": {
    "user_key": {
-    "text_hint": "The first book you have read",
-    "hex_value":"FAEB00CA518BEA7CB11A7EF31FB6183B489B1B6EADB792BEC64A03B3F6FF80A8"
+    "text_hint": "The title of the first book you ever read",
+    "hex_value": "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494",
     }
   },
   "rights": {
     "print": 10,
-    "copy": 200
+    "copy": 2048,
+    "start": "2019-11-04T01:08:15+01:00",
+    "end": "2019-11-25T01:08:15+01:00"
   }
 }
 ```
@@ -125,32 +126,7 @@ The only data stored into the License server database are:
 * The rights associated with the license (print, copy, start, end)
 * The date of issue of the license, added after the license has been generated.
  
-**Links**: The links that will be included in the complete license are specified in the `license` section of the configuration file (as templated links), not in the partial license. 
- 
-**Sample partial license**:
-```
-{
-  "provider": "http://www.imaginaryebookretailer.com",
-  "user": {
-    "id": "d9f298a7-7f34-49e7-8aae-4378ecb1d597",
-    "email": "user@mymail.com",
-    "encrypted": ["email"]
-  },
-  "encryption": {
-   "user_key": {
-    "text_hint": "Enter the email address which authentifies you on imaginaryebookretailer",
-    "hex_value": "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494",
-    "algorithm": "http://www.w3.org/2001/04/xmlenc#sha256"
-    }
-  },
-  "rights": {
-    "print": 10,
-    "copy": 2048,
-    "start": "2016-11-04T01:08:15+01:00",
-    "end": "2016-11-25T01:08:15+01:00"
-  }
-}
-```
+**Links**: The links that will be included in the complete license are specified in the `license` section of the configuration file (as templated links), not in the partial license.  
 
 __Return:__
 * 201 + the license: Created
