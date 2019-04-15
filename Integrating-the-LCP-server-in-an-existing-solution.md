@@ -1,0 +1,15 @@
+Integrating the LCP server in an existing library or distribution platform is quite easy. The frontend platform must be able to:
+
+## Store data resulting from an external encryption
+
+Every incoming publication is encrypted by an external service, for instance the [Encryption Tool](https://github.com/readium/readium-lcp-server/wiki/Encryption-tool) provided as open-source. This external service must use the [Store Method](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#store-the-data-resulting-from-an-external-encryption) of the License Server after processing each file. 
+
+## Generate new licences
+
+Each time a use acquires a publication, the frontend platform must call the LCP server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The frontend platform must pass as payload some user information, the hash of the user passphrase and the rights which will be inserted in the license. It gets a new license in return. The frontend must store the license identifier and its association to a purchase (which is itself associated with a user and a publication) for future use (see below).   
+ 
+## Fetch existing licenses by their identifier. 
+
+The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
+
+As the LCP server is not accessible from the Web, the provider must put in place in its frontend platform a service which enables fetching an existing license via an https GET method. Such service will request the frontend database, get some information about the user, its passphrase hash and the rights associated with the purchase. It will then call the LCP server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
