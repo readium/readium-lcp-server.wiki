@@ -88,7 +88,7 @@ The payload MUST contain the following json properties:
   1. `text_hint`: the hint proposed by the provider to the user for selecting its passphrase. 
   1. `hex_value` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
   1. `algorithm`: the URI of the hashing algorithm used for calculating the above value.
-* `rights`: the set of rights associated with the license. Allowed sub-properties are:
+* `rights`: the set of rights associated with the license. Unused properties can be skipped. Allowed sub-properties are:
   1. `start`: date and time when the license begins.
   1. `end`: date and time when the license ends.
   1. `print`: maximum number of pages that can be printed over the lifetime of the license.
