@@ -79,7 +79,7 @@ The payload structure is a partial LCP license document, which will be completed
 
 The payload MUST contain the following json properties:
 * `provider`: a URI that identifies the provider in an unambiguous way;
-* `user`: the user information the provider wants in the license, either in clear or encrypted; check the [LCP specification](https://readium.org/technical/readium-lcp-specification/) for more details. All properties are optional, allowed properties are:
+* `user`: the user information the provider wants in the license, either in clear or encrypted; check the [LCP specification](https://readium.org/technical/readium-lcp-specification/) for more details. `id` is mandatory, all other properties are optional; allowed properties are:
   1. `id`: an identifier for the user.
   1. `email`: the user email.
   1. `name`: the user name.
@@ -93,6 +93,8 @@ The payload MUST contain the following json properties:
   1. `end`: date and time when the license ends.
   1. `print`: maximum number of pages that can be printed over the lifetime of the license.
   1. `copy`: maximum number of characters that can be copied to the clipboard over the lifetime of the license.
+
+**Extensibility**: The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server.
 
 **Sample partial license**:
 
@@ -121,9 +123,7 @@ The payload MUST contain the following json properties:
 
 **Calculating `hex_value`**: A server should never directly store the user passphrases, which are personal info, but rather hashed values, as hex-encoded strings. For instance the passphrase "123 456" becomes "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494" when hashed using the sha256 algorithm (just try with [this online tool](https://passwordsgenerator.net/sha256-hash-generator/)). hex_value is simply the result of the hash calculation, as an hex-encoded string.
 
-**Calculating `value`**: This property, alternative to `hex_value`, is only kept for backward compatibility with the initial version of the API. From the hashed value of the passphrase, expressed as an hex-encoded string, calculate a byte array (32-bytes / 256-bits binary buffer); for instance, "4981AA..." becomes [49, 81, 170, ...]. The expected value is the Base64 encoding of this byte array (a base64 conversion is usually implicitly applied to byte arrays when converted to json structures). More info can be found in [this issue](https://github.com/readium/readium-lcp-server/issues/179).
-
-**Extensibility**: The payload MAY contain other license properties, which will be included in the final license if they are not set by the License Server. 
+**Calculating `value`**: This property, alternative to `hex_value`, is only kept for backward compatibility with the initial version of the API. From the hashed value of the passphrase, expressed as an hex-encoded string, calculate a byte array (32-bytes / 256-bits binary buffer); for instance, "4981AA..." becomes [49, 81, 170, ...]. The expected value is the Base64 encoding of this byte array (a base64 conversion is usually implicitly applied to byte arrays when converted to json structures). More info can be found in [this issue](https://github.com/readium/readium-lcp-server/issues/179). 
 
 **Storage**: No personal data is stored in the License server database.
 
@@ -180,11 +180,10 @@ __Return:__
 
 This method returns a license, using its identifier as key.
 
-The provider frontend passes the following user information:
-* identifier
-* (hashed) passphrase, 
-* hint,  
-* any user information the provider wants to embed in the license.
+The provider frontend must pass the following user information:
+* passphrase hash, 
+* passphrase hint,  
+* any user information the provider wants embedded in the license (an exception is the user id, which has been passed to the License Server when the license was generated and does not need to be repeated here).
 
 **POST \<LCPbaseURL>/licenses/\<license_id>**
 
@@ -197,7 +196,6 @@ The payload structure is a partial LCP license document, which will be completed
 ``` json
 {
   "user": {
-    "id": "d9f298a7-7f34-49e7-8aae-4378ecb1d597",
     "email": "user@mymail.com",
     "encrypted": ["email"]
   },
