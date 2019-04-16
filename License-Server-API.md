@@ -190,7 +190,25 @@ The provider frontend passes the following user information:
 
 Payload: {partial license} (json)
 
-The payload structure is a partial LCP license document, which will be completed by the License Server. Its structure is the same as the structure used for the generation of a new license. 
+The payload structure is a partial LCP license document, which will be completed by the License Server. Its structure is similar to the structure used for the generation of a new license (see above), but the `provider` property and the `rights` section should be omitted. 
+
+**Sample partial license**:
+
+``` json
+{
+  "user": {
+    "id": "d9f298a7-7f34-49e7-8aae-4378ecb1d597",
+    "email": "user@mymail.com",
+    "encrypted": ["email"]
+  },
+  "encryption": {
+   "user_key": {
+    "text_hint": "The title of the first book you ever read",
+    "hex_value": "4981AA0A50D563040519E9032B5D74367B1D129E239A1BA82667A57333866494",
+    }
+  }
+}
+```
 
 __Return:__
 * 200 + the requested license: ok
