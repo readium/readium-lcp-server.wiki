@@ -16,6 +16,14 @@ As the LCP server is not accessible from the Web, the provider must put in place
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
+## Give access to a helper page
+
+Users will forget their passphrase. Whatever passphrase is chosen and whatever hint is displayed, some users will need a way to get their passphrase back. But as it is personal information, you as a provider should not store this passphrase in clear: you will store instead the passphrase *hash* in your frontend platform, so that it can request licenses to the License Server.
+
+This is why the URL of a helper page should be present in each license. This link is indicated in the License Server configuration via the property `license/links/hint`. The corresponding resource should be an html page which gives advice on how to change the passphrase. After such change, the status document will indicate that the license has been updated and, if the user is online, he will be able to open his publications with the new passphrase. 
+
+** Sample ** 
+
 ## https access to the Status Document Server
 
 The License Status Server is accessible from the Web, therefore the provider has just a requirement to use an https URL for accessing its services.  
