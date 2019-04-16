@@ -79,12 +79,20 @@ The payload structure is a partial LCP license document, which will be completed
 
 The payload MUST contain the following json properties:
 * `provider`: a URI that identifies the provider in an unambiguous way;
-* `user`: the user information which must appear in the license in clear or encrypted;
-* `user_key`: an object with 3 properties: 
- 1. `text_hint`: the hint proposed by the provider to the user for selecting its passphrase. 
- 2. `hex_value` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
- 3. `algorithm`: the URI of the hashing algorithm used for calculating the above value.
-* `rights`: the set of rights associated with the license.
+* `user`: the user information the provider wants in the license, either in clear or encrypted; check the [LCP specification](https://readium.org/technical/readium-lcp-specification/) for more details. All properties are optional, allowed properties are:
+  1. `id`: an identifier for the user.
+  1. `email`: the user email.
+  1. `name`: the user name.
+  1. `encrypted`: the array of properties the provider wants encrypted. 
+* `encryption/user_key`: an object with 3 properties: 
+  1. `text_hint`: the hint proposed by the provider to the user for selecting its passphrase. 
+  1. `hex_value` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
+  1. `algorithm`: the URI of the hashing algorithm used for calculating the above value.
+* `rights`: the set of rights associated with the license. Allowed sub-properties are:
+  1. `start`: date and time when the license begins.
+  1. `end`: date and time when the license ends.
+  1. `print`: maximum number of pages that can be printed over the lifetime of the license.
+  1. `copy`: maximum number of characters that can be copied to the clipboard over the lifetime of the license.
 
 **Sample partial license**:
 
