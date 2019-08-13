@@ -1,4 +1,4 @@
-Integrating the LCP server in an existing library or distribution platform is quite easy. The frontend platform must be able to:
+Integrating the LCP server in an existing library or distribution platform is quite easy, but we've seen some mistakes and need to give some recommandations:
 
 ## Enable storing data resulting from encryption in the License Server
 
