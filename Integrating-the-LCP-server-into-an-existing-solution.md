@@ -24,6 +24,14 @@ As the License Server is not accessible from the Web, the provider must put in p
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
+## Consider enabling the retrieval of LCP protected EPUBs
+
+The optimum process is to let an LCP compliant reading application fetch a license and do what is necessary to download the encrypted content exposed on a Web server somewhere. If you are a bookseller or public library, this is possible if you give users an access to a personal OPDS feed full of LCP licenses. A application capable of processing these licenses will then offer a wonderful experience to its user, who will only have to select a title, decide to install it on his device, wait until it's done, read. 
+
+But what if you can only offer from your website a link to each publication the user has acquired, ready for download? A basic solution is to enable the download of `.lcpl` licenses, and ask users to import these small files in LCP compliant reading applications. This is what Adobe has proposed for years with `.acsm`. The downside is that many users will not know what to do with such files and you'll have to document that they should be imported in any LCP compliant reading app (no "ADE" involved). 
+
+An alternative solution is to prepare a protected EPUB **server side** by embedding the license inside the encrypted EPUB file. Then give the user access to this `.epub` file, ready for download. The advantage is that users will know that this `.epub` file _is_ the ebook they are expecting. The downside is that you will loose the efficiency of the cache you should have applied to all encrypted EPUB files; that your server will have to do some io-intensive processing; that some users will try to open this .epub in e.g. iBooks, which will refuse it. 
+
 ## Give access to a helper page
 
 Users will forget their passphrase. Whatever passphrase is chosen and whatever hint is displayed, some users will need a way to get their passphrase back. But as it is personal information, you as a provider should not store this passphrase in clear: you will store instead the passphrase *hash* in your frontend platform, so that it can request licenses to the License Server.
