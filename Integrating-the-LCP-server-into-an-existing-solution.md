@@ -16,7 +16,7 @@ The frontend server must store the license identifier and associate it to a purc
 
 The License Status Server is accessible from the Web, therefore, for security reasons, the provider has a requirement to use an HTTPS URL for accessing its services.  
  
-## Fetch existing licenses by their identifier, using HTTPS 
+## Allow fetching licenses by their identifier, using HTTPS 
 
 The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
 
