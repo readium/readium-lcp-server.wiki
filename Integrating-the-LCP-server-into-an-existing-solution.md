@@ -24,13 +24,21 @@ As the License Server is not accessible from the Web, the provider must put in p
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
+## Consider caching encrypted EPUB files
+
+EPUB or PDF files are encrypted once and exposed on the Web, so that reading applications can easily download them. They can be exposed on the Web because they are AES-256 encrypted; without the proper key, they cannot be open. 
+
+If your distribution platform is successful, these files will be downloaded hundreds of time and they can be large. Therefore you may decide to use some caching mechanism to optimise HTTP downloads. It can be a Varnish, it can be a Cloud CDN, that's your call. But customers may thank you for that.  
+
 ## Consider enabling the retrieval of LCP protected EPUBs
 
-The optimum process is to let an LCP compliant reading application fetch a license and do what is necessary to download the encrypted content exposed on a Web server somewhere. If you are a bookseller or public library, this is possible if you give users an access to a personal OPDS feed full of LCP licenses. A application capable of processing these licenses will then offer a wonderful experience to its user, who will only have to select a title, decide to install it on his device, wait until it's done, read. 
+The optimum process is to let an LCP compliant reading application fetch a license and do what is necessary to download the encrypted content exposed on a Web server somewhere. If you are a bookseller or public library, this is possible if you give users an access to a personal OPDS feed full of LCP licenses. An application capable of processing these licenses will then offer a wonderful experience to its user, who will only have to select a title, select "install" (or "import", "download" ...), wait until it's done, read. 
 
-But what if you can only offer from your website a link to each publication the user has acquired, ready for download? A basic solution is to enable the download of `.lcpl` licenses, and ask users to import these small files in LCP compliant reading applications. This is what Adobe has proposed for years with `.acsm`. The downside is that many users will not know what to do with such files and you'll have to document that they should be imported in any LCP compliant reading app (no "ADE" involved). 
+But what if you can only offer from your website a link to each publication the user has acquired, ready for download on a desktop computer or mobile device? A basic solution is to enable the download of `.lcpl` licenses, and ask users to import these small files into an LCP compliant reading application. This is what Adobe has proposed for years with `.acsm`. The downside is that many users will not know what to do with such files and you'll have to document that they can be imported in any LCP compliant reading app (no "ADE" involved). 
 
-An alternative solution is to prepare a protected EPUB **server side** by embedding the license inside the encrypted EPUB file. Then give the user access to this `.epub` file, ready for download. The advantage is that users will know that this `.epub` file _is_ the ebook they are expecting. The downside is that you will loose the efficiency of the cache you should have applied to all encrypted EPUB files; that your server will have to do some io-intensive processing; that some users will try to open this .epub in e.g. iBooks, which will refuse it. 
+An alternative solution is to prepare a protected EPUB **server side** by embedding the license inside the encrypted EPUB file. Then give the user access to this `.epub` file, ready for download. The advantage is that users will know that this `.epub` file _is_ the ebook they are expecting. The downside is that you will loose the efficiency of the cache you may have applied to all encrypted EPUB files; that your server will have to do some I/O-intensive processing; that some users will try to open this .epub in e.g. iBooks, which will refuse it.
+
+So there is no "better" solution, LCP is very flexible and you'll have to choose the solution that fits your needs.  
 
 ## Give access to a helper page
 
