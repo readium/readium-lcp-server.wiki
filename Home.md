@@ -16,19 +16,24 @@ This open-source server software is split into three parts:
 
 [[https://edrlab.org/public/img/LCP-arch-general.png|alt=General architecture]]
 
-The Provider Frontend (i.e. the system a provider (Bookseller, Public Library or Distributor) implements for handling its catalog of ebooks, users (or patrons) and purchases (or loans)) and LCP Status Server must be accessible from the Web. The LCP License Server must be hidden from the Web and only accessible from the Provider Frontend and Encryption Tool with proper authentication. 
+The Provider Frontend (i.e. the system Bookseller, Public Library or Distributor implements for handling its catalog of ebooks, users (or patrons) and purchases (or loans)) and LCP Status Server must be accessible from the Web. The LCP License Server must be hidden from the Web and only accessible from the Provider Frontend and Encryption Tool with proper authentication. 
 
 In order to facilitate testing, we also provide a __Test Frontend__ server module and its Angular.js client, which mimics a Provider Frontend. This Test Frontend should not be used in production: as its name indicates, it is only used for testing the LCP solution more easily. 
 
 The Provider Frontend
 ===================
 
-The Provider Frontend must be able to: 
+The Provider Frontend (Bookseller's website, Library's circulation manager ...) must be able to: 
 
 1) request from the License Server the generation of a license when a user acquires a publication. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license).
 2) request from the License Server an existing license, using the license identifier as a key, when a client device requests an updated license. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-existing-license).
 
-The Provider Frontend may also request from the License Server the generation of a protected publication (with a license embedded in the content) but this is not a recommended practice as it invalidates any effort to cache the encrypted content on the Web. 
+The Provider Frontend should also be able to use the Status Server API in order to:
+* Check which licenses are used by a large number of devices. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#list-licenses-statuses-with-a-filter).
+* If the number of devices hooked to a license exceeds a certain business limit (which is up to the provider to decide), revoke this license. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license).
+* Handle license cancellations, in case a user declares he cannot use a license because he has no LCP compliant device in hand. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license).
+
+Note: The Provider Frontend may also request from the License Server the generation of a protected publication (with a license embedded in the content) but this is not a recommended practice as it invalidates any effort to cache the encrypted content on the Web. 
 
 How to integrate these modules?
 ====================
