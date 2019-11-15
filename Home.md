@@ -43,6 +43,7 @@ The Provider Frontend is your ebook distribution system. It must be able to:
 
 The Provider Frontend may also request from the License Server the generation of a protected publication (with a license embedded in the content) but this is not a recommended practice as it invalidates any effort to cache the encrypted content on the Web. 
 
+[[https://edrlab.org/public/img/LCP-arch-generate-license.png|alt=Acquire a publication, get back a license]]
   
 
 [[https://edrlab.org/public/img/LCP-server-process-diagram.png|alt=LCP server process diagram]]
