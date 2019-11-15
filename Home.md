@@ -68,7 +68,7 @@ The following diagrams illustrate the interactions between the different modules
 
 [[https://edrlab.org/public/img/LCP-arch-status.png|alt=Get a Status Document]]
 
-**Step 5**: the client device request an existing license via the Provider Frontend, used as a proxy to the License Server. The license is returned to the client device.
+**Step 5**: the client device requests an existing license via the Provider Frontend, used as a proxy to the License Server (the License Server adds user information to the request). The license is returned to the client device.
 
 [[https://edrlab.org/public/img/LCP-arch-license-id.png|alt=Get an existing license]]
  
