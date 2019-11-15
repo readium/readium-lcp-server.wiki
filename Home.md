@@ -25,8 +25,8 @@ The Provider Frontend
 
 The Provider Frontend must be able to: 
 
-1) request from the License Server the generation of a license when a user acquires a publication.
-2) request from the License Server an existing license, using the license identifier as a key, when a client device requests an updated license.
+1) request from the License Server the generation of a license when a user acquires a publication. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license).
+2) request from the License Server an existing license, using the license identifier as a key, when a client device requests an updated license. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-existing-license).
 
 The Provider Frontend may also request from the License Server the generation of a protected publication (with a license embedded in the content) but this is not a recommended practice as it invalidates any effort to cache the encrypted content on the Web. 
 
