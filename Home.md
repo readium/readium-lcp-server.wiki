@@ -47,23 +47,23 @@ Interactions between the different modules
 ====================
 The following diagrams illustrate the interactions between the different modules of a Readium LCP server side solution.
 
-Illustration 1: publications are encrypted. Each encrypted publication is notified to the License Server. The resulting encrypted publication is stored into a repository accessible from the Web.
+**Illustration 1**: publications are encrypted. Each encrypted publication is notified to the License Server. The resulting encrypted publication is stored into a repository accessible from the Web.
 
 [[https://edrlab.org/public/img/LCP-arch-encryption.png|alt=Encrypt publications]]
 
-Illustration 2: the user acquires a publication on the Provider Frontend via a client device. The Provider Frontend requests the generation of an LCP license from the License Server, with user information as parameters. The Status Server is notified of this new license. The license is returned to the client device.
+**Illustration 2**: the user acquires a publication on the Provider Frontend via a client device. The Provider Frontend requests the generation of an LCP license from the License Server, with user information as parameters. The Status Server is notified of this new license. The license is returned to the client device.
 
 [[https://edrlab.org/public/img/LCP-arch-license-gen.png|alt=Acquire a publication, get back a license]]
 
-Illustration 3: the client device requests the encrypted content referenced by a license; it is fetched from the Encrypted Content Repository. 
+**Illustration 3**: the client device requests the encrypted content referenced by a license; it is fetched from the Encrypted Content Repository. 
 
 [[https://edrlab.org/public/img/LCP-arch-content.png|alt=Fetch encrypted content]]
 
-Illustration 4: the client device requests a status document from the Status Server. 
+**Illustration 4**: the client device requests a status document from the Status Server. 
 
 [[https://edrlab.org/public/img/LCP-arch-status.png|alt=Get a Status Document]]
 
-Illustration 5: the client device request an existing license via the Provider Frontend, used as a proxy to the License Server. The license is returned to the client device.
+**Illustration 5**: the client device request an existing license via the Provider Frontend, used as a proxy to the License Server. The license is returned to the client device.
 
 [[https://edrlab.org/public/img/LCP-arch-license-id.png|alt=Get an existing license]]
  
