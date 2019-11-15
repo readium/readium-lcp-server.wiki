@@ -46,13 +46,13 @@ How to integrate these modules?
 
 4) Batch encrypt your ebooks.
 
-You can use the [encryption tool](Encryption-tool) provided as open-source as a command line tool or embed it in any workflow you like. Be careful about the content identifier you pass to the encryption tool (see the command line parameters), as it will be the key you'll use later to generate licenses. 
+You can use the [encryption tool](Encryption-tool) provided as open-source as a command line tool or embed it in any workflow you like. 
 
 Interactions between the different modules
 ====================
 The following diagrams illustrate the interactions between the different modules of a Readium LCP server side solution.
 
-**Step 1**: publications are encrypted. Each encrypted publication is notified to the License Server. The resulting encrypted publication is stored into a repository accessible from the Web.
+**Step 1**: publications are encrypted. Each encrypted publication is notified to the License Server. The resulting encrypted publication is stored into a repository accessible from the Web. Be careful about the content identifier you pass to the encryption tool (see the command line parameters), as it will be the key you'll use later to generate licenses for such content.
 
 [[https://edrlab.org/public/img/LCP-arch-encryption.png|alt=Encrypt publications]]
 
