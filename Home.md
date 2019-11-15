@@ -1,50 +1,76 @@
 Welcome to the readium-lcp-server wiki!
 
-In this Wiki, you'll find some How To guidelines and the specification of the REST API of the License server and the License Status server.
+In this Wiki, you'll find How To guidelines and the specification of the REST API of the LCP License Server and LCP Status Server.
 
-Daily communication will be handled via a "lcp" channel on the Readium Slack (https://readium.slack.com). 
-You can get an invite for the Readium Slack using http://readium-slack.herokuapp.com/ , and the lcp channel is public.
+Daily communication about this open-source project should be handled via a "lcp" channel of the Readium Slack (https://readium.slack.com). 
+
+You can get an invite for the Readium Slack using http://readium-slack.herokuapp.com/; the lcp channel is public.
 
 Global Architecture
 ===================
 
-The open-source server software is split in three parts:
-* __Encryption tool__: a command line utility for content encryption
-* __License Server__: a backend server module for LCP license generation and content identification service
-* __License Status Server__: a frontend server module for LCP license status generation, device activation, lending return or renewal.
+This open-source server software is split into three parts:
+* __LCP Encryption tool__: a command line utility for content encryption.
+* __LCP License Server__: the server module which generates LCP licenses.
+* __LCP Status Server__: the server module which generates LCP license status documents, handles device activation, lending returns and renewals, license revocation.
 
-In order to facilitate testing, we also provide a __Test frontend__ server module and its Angular.js client, which mimic what a commercial frontend should implement in order to handle ebook acquisitions and license generation requests.
+[[https://edrlab.org/public/img/LCP-arch-general.png|alt=General architecture]]
+
+The Provider Frontend (i.e. the system a provider (Bookseller, Public Library or Distributor) implements for handling its catalog of ebooks, users (or patrons) and purchases (or loans)) and LCP Status Server must be accessible from the Web. The LCP License Server must be hidden from the Web and only accessible from the Provider Frontend and Encryption Tool with proper authentication. 
+
+In order to facilitate testing, we also provide a __Test Frontend__ server module and its Angular.js client, which mimics a Provider Frontend. This Test Frontend should not be used in production: as its name indicates, it is only used for testing the LCP solution more easily. 
+
+The Provider Frontend
+===================
+
+The Provider Frontend must be able to: 
+
+1) request from the License Server the generation of a license when a user acquires a publication.
+2) request from the License Server an existing license, using the license identifier as a key, when a client device requests an updated license.
+
+The Provider Frontend may also request from the License Server the generation of a protected publication (with a license embedded in the content) but this is not a recommended practice as it invalidates any effort to cache the encrypted content on the Web. 
 
 How to integrate these modules?
 ====================
 
 1) Install the servers: the installation steps and server configuration are listed in the home page of this project. 
 
-2) Start the License Server and License Status Server.
+2) Start the LCP License Server and LCP Status Server.
 
-3) [Integrate these servers into your distribution solution](Integrating-the-LCP-server-into-an-existing-solution), a.k.a the Provider Frontend. 
+3) [Integrate these servers into your frontend solution](Integrating-the-LCP-server-into-an-existing-solution), a.k.a the Provider Frontend. 
 
-4) Encrypt your ebooks
+4) Batch encrypt your ebooks.
 
-You can use the [encryption tool](Encryption-tool) provided as open-source as a command line tool, or embed it in any workflow you like. Be careful about the content identifier you pass to the encryption tool, as it will be the key you'll use later to generate licenses. 
-
+You can use the [encryption tool](Encryption-tool) provided as open-source as a command line tool or embed it in any workflow you like. Be careful about the content identifier you pass to the encryption tool (see the command line parameters), as it will be the key you'll use later to generate licenses. 
 
 Interactions between the different modules
 ====================
-The following diagram illustrates the interactions between the different modules of a Readium LCP server side solution.
+The following diagrams illustrate the interactions between the different modules of a Readium LCP server side solution.
 
-The Provider Frontend and License Status Server must be accessible from the Web. But the License Server must be hidden from the Web, only accessible from the Provider Frontend and Encryption Tool with proper authentication. 
+Illustration 1: publications are encrypted. Each encrypted publication is notified to the License Server. The resulting encrypted publication is stored into a repository accessible from the Web.
 
-The Provider Frontend is your ebook distribution system. It must be able to: 
+[[https://edrlab.org/public/img/LCP-arch-encryption.png|alt=Encrypt publications]]
 
-1) request from the License Server the generation of a license, using a content identifier as a key, when a user acquires a publication.
-2) request from the License Server an existing license, using the license identifier as a key, when a client reading system want to fetch an updated license.
-3) act as a reverse-proxy for access to encrypted content, allowing the download of such content by reading systems.
+Illustration 2: the user acquires a publication on the Provider Frontend via a client device. The Provider Frontend requests the generation of an LCP license from the License Server, with user information as parameters. The Status Server is notified of this new license. The license is returned to the client device.
 
-The Provider Frontend may also request from the License Server the generation of a protected publication (with a license embedded in the content) but this is not a recommended practice as it invalidates any effort to cache the encrypted content on the Web. 
+[[https://edrlab.org/public/img/LCP-arch-license-gen.png|alt=Acquire a publication, get back a license]]
 
-[[https://edrlab.org/public/img/LCP-arch-generate-license.png|alt=Acquire a publication, get back a license]]
-  
+Illustration 3: the client device requests the encrypted content referenced by a license; it is fetched from the Encrypted Content Repository. 
+
+[[https://edrlab.org/public/img/LCP-arch-content.png|alt=Fetch encrypted content]]
+
+Illustration 4: the client device requests a status document from the Status Server. 
+
+[[https://edrlab.org/public/img/LCP-arch-status.png|alt=Get a Status Document]]
+
+Illustration 5: the client device request an existing license via the Provider Frontend, used as a proxy to the License Server. The license is returned to the client device.
+
+[[https://edrlab.org/public/img/LCP-arch-license-id.png|alt=Get an existing license]]
+ 
+Process diagram
+=================
+
+This more detailed process diagram can help understanding the different interactions. 
 
 [[https://edrlab.org/public/img/LCP-server-process-diagram.png|alt=LCP server process diagram]]
 
