@@ -71,6 +71,14 @@ The following diagrams illustrate the interactions between the different modules
 **Step 5**: the client device requests an existing license via the Provider Frontend, used as a proxy to the License Server (the License Server adds user information to the request). The up-to-date license is returned to the client device.
 
 [[https://edrlab.org/public/img/LCP-arch-license-id.png|alt=Get an existing license]]
+
+**Step 6**: the client device requests an early loan return or loan extension. The Status Server receives the request and forwards to the License Server a request to modify the end date of the license.
+
+[[https://edrlab.org/public/img/LCP-arch-return-renew.png|alt=Return or renew a license]]
+
+**Step 7**: the Provider Frontend requests the cancellation or revocation of a license. The Status Server receives the request and forwards to the License Server a request to modify the end date of the license.
+
+[[https://edrlab.org/public/img/LCP-arch-cancel-revoke.png|alt=Cancel or revoke a license]]
  
 Process diagram
 =================
