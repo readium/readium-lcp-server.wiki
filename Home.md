@@ -59,7 +59,7 @@ The following diagrams illustrate the interactions between the different modules
 
 [[https://edrlab.org/public/img/LCP-arch-content.png|alt=Fetch encrypted content]]
 
-**Illustration 4**: the client device requests a status document from the Status Server. 
+**Illustration 4**: the client device requests a status document from the Status Server (GET). Same kind of interaction for license registration (POST), loan returns or renewals (PUT) and license revocation (PATCH). 
 
 [[https://edrlab.org/public/img/LCP-arch-status.png|alt=Get a Status Document]]
 
