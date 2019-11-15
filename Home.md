@@ -28,7 +28,7 @@ The Provider Frontend (Bookseller's website, Library's circulation manager ...) 
 1) request from the License Server the generation of a license when a user acquires a publication. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license).
 2) request from the License Server an existing license, using the license identifier as a key, when a client device requests an updated license. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-existing-license).
 
-The Provider Frontend should also be able to use the Status Server API in order to:
+The Provider Frontend, or a separate tool developed by the provider, should also be able to use the Status Server API in order to:
 * Check which licenses are used by a large number of devices. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#list-licenses-statuses-with-a-filter).
 * If the number of devices hooked to a license exceeds a certain business limit (which is up to the provider to decide), revoke this license. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license).
 * Handle license cancellations, in case a user declares he cannot use a license because he has no LCP compliant device in hand. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license).
@@ -52,23 +52,23 @@ Interactions between the different modules
 ====================
 The following diagrams illustrate the interactions between the different modules of a Readium LCP server side solution.
 
-**Illustration 1**: publications are encrypted. Each encrypted publication is notified to the License Server. The resulting encrypted publication is stored into a repository accessible from the Web.
+**Step 1**: publications are encrypted. Each encrypted publication is notified to the License Server. The resulting encrypted publication is stored into a repository accessible from the Web.
 
 [[https://edrlab.org/public/img/LCP-arch-encryption.png|alt=Encrypt publications]]
 
-**Illustration 2**: the user acquires a publication on the Provider Frontend via a client device. The Provider Frontend requests the generation of an LCP license from the License Server, with user information as parameters. The Status Server is notified of this new license. The license is returned to the client device.
+**Step 2**: the user acquires a publication on the Provider Frontend via a client device. The Provider Frontend requests the generation of an LCP license from the License Server, with user information as parameters. The Status Server is notified of this new license. The license is returned to the client device.
 
 [[https://edrlab.org/public/img/LCP-arch-license-gen.png|alt=Acquire a publication, get back a license]]
 
-**Illustration 3**: the client device requests the encrypted content referenced by a license; it is fetched from the Encrypted Content Repository. 
+**Step 3**: the client device requests the encrypted content referenced by a license; it is fetched from the Encrypted Content Repository. 
 
 [[https://edrlab.org/public/img/LCP-arch-content.png|alt=Fetch encrypted content]]
 
-**Illustration 4**: the client device requests a status document from the Status Server (GET). Same kind of interaction for license registration (POST), loan returns or renewals (PUT) and license revocation (PATCH). 
+**Step 4**: the client device requests a status document from the Status Server (GET). Same kind of interaction for license registration (POST), loan returns or renewals (PUT) and license revocation (PATCH). 
 
 [[https://edrlab.org/public/img/LCP-arch-status.png|alt=Get a Status Document]]
 
-**Illustration 5**: the client device request an existing license via the Provider Frontend, used as a proxy to the License Server. The license is returned to the client device.
+**Step 5**: the client device request an existing license via the Provider Frontend, used as a proxy to the License Server. The license is returned to the client device.
 
 [[https://edrlab.org/public/img/LCP-arch-license-id.png|alt=Get an existing license]]
  
