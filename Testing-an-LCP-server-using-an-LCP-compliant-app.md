@@ -6,7 +6,7 @@ On my test platform, I'm storing the .yaml config file in a specific folder in m
 
 This folder is specified as the value of the `READIUM_LCPSERVER_CONFIG`, `READIUM_LCPSERVER_CONFIG` and `READIUM_LCPSERVER_CONFIG` environment variables (on my test platform, all three executables are on the same machine; this may not a good choice in production, as the License Status server must be visible from the Web and the License server must not).
 
-For testing purpose, the IP address set in the config file must be the WiFI address of your PC (e.g. 192.168.0.30). This opens the servers to requests coming from mobile devices connected to this WiFi connection.   
+For testing purpose, the IP address set in the config file must be the WiFi address of your PC (e.g. 192.168.0.30). This opens the servers to requests coming from mobile devices connected to this WiFi connection.   
 
 2. Start the LCP server
 
@@ -24,7 +24,7 @@ Then I can `Add a Purchase`, which mimics what would happen on a real bookseller
 
 I usually move this file to an iCloud folder (resp. Google Drive) if I want to load this .lcpl file with an iPhone (resp. Android device), but a Dropbox is equally useful, and you can even share such files as attachments of emails. 
 
-4. Import the license in your device
+4. Import the license into the device
 
 From my device, I open R2 Reader (or any other LCP compliant app) and find the .lcpl file in the shared folder using the `+` action. Some LCP compliant apps don't have an import feature, but you can use the 'Open With' or 'Share with' feature of the device, after selecting the .lcpl file, for importing it into the LCP compliant app. 
 
