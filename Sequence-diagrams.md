@@ -6,11 +6,19 @@ This diagram shows the sequence of actions ending with encrypted content stored 
 
 # Acquisition of a license + encrypted content
 
-The main corresponding use case is a reading system (e.g. a mobile app) interacting with a frontend REST API. 
+Use case: a reading system (e.g. a mobile app) is acquiring a new LCP license. 
  
 This diagram shows the sequence of actions starting from a user transaction (a loan for instance) and ending with the opening of the downloaded ebook by the device. A Readium LCP license is loaded first, then the corresponding encrypted epub content is downloaded silently, the license is included in the epub archive and the resulting licensed publication is saved by the app. The epub content can then be read, after the user passphrase has been entered (not shown in the diagram). 
 
 [[https://edrlab.org/public/img/LCP-acquisition-license.png|alt=LCP license acquisition sequence diagram]]
+
+# Acquisition of an existing license 
+
+Use case: a reading system has detected (via a status document) that a license must be updated. A link to the most up-to-date license is found in the status document. 
+ 
+The client calls the link to the license. The frontend finds in its database the required information about this license, i.e. the user owning it and rights information. It can generate a partial license out of this data. It then calls the License Server with this partial license as payload. The License Server responds with a complete license, which is sent back to the client. 
+
+[[https://edrlab.org/public/img/LCP-fetch-license.png|alt=LCP existing license sequence diagram]]
 
 # Direct acquisition of a licensed publication
 
