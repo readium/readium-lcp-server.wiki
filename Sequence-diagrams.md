@@ -22,7 +22,7 @@ The client calls the link to the license. The frontend finds in its database the
 
 # Direct acquisition of a licensed publication
 
-The main corresponding use case is a user interacting with a frontend Web interface. 
+Use case: a reading system is acquiring an EPUB file containing an LCP license.  
 
 This diagram shows the sequence of actions starting from a user transaction (a loan for instance) and ending with the opening of the downloaded ebook by the device.
 
