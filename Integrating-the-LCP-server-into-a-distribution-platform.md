@@ -38,7 +38,7 @@ But what if you can only offer from your website a link to each publication the 
 
 An alternative solution is to prepare a protected EPUB **server side** by embedding the license inside the encrypted EPUB file. Then give the user access to this `.epub` file, ready for download. The advantage is that users will know that this `.epub` file _is_ the ebook they are expecting. The downside is that you will loose the efficiency of the cache you may have applied to all encrypted EPUB files; that your server will have to do some I/O-intensive processing; that some users will try to open this .epub in e.g. iBooks, which will refuse it.
 
-So there is no "better" solution, LCP is very flexible and you'll have to choose the solution that fits your needs.  
+So there is no "best" solution, LCP is very flexible and you'll have to choose the solution that fits your needs.  
 
 ## Give access to a helper page
 
