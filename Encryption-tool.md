@@ -25,6 +25,7 @@ __The software:__
   * content-encryption-key: content encryption key
   * protected-content-location: complete file path of the encrypted content
   * protected-content-disposition: file name of the encrypted content
+  * protected-content-type: media type of the encrypted content
   * protected-content-length: size of the encrypted content
   * protected-content-sha256: hash of the encrypted content
 
