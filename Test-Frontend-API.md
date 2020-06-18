@@ -60,7 +60,7 @@ __Payload:__
 A multipart message, with a unique key named "file" and a binary value which is the content of the un-encrypted publication. 
 
 An equivalent curl command is of the form:  
-curl --location --request POST 'http://\<server>/publicationUpload?title=publication-title' \
+curl --location --request POST 'http://\<server>/publicationUpload?title=\<publication-title>' \
 --form 'file=@/\<path>/\<file-name.epub>'
 
 __Return:__
