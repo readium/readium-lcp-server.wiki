@@ -54,7 +54,8 @@ This method calls the License Server with a request for an existing licensed pub
 **POST \<FrontBaseURL>/publicationUpload**
 
 __Query Parameter:__
-title: the title of the publication. This title should no already exist in the database. 
+
+**title**: the title of the publication. This title should no already exist in the database. 
 
 __Payload:__
 A multipart message, with a unique key named "file" and a binary value which is the content of the un-encrypted publication. 
