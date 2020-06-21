@@ -87,7 +87,7 @@ The payload MUST contain the following json properties:
 * `encryption/user_key`: an object with 3 properties: 
   1. `text_hint`: the hint proposed by the provider to the user for selecting its passphrase. 
   1. `hex_value` or `value`: the hashed value of the user passphrase. Its format is specified below. Warning: it is not part of the LCP specification.
-  1. `algorithm`: the URI of the hashing algorithm used for calculating the above value.
+  1. `algorithm`: the URI of the hashing algorithm used for calculating the above value. The algorithm used in the  context of the basic and 1.0 profiles is `http://www.w3.org/2001/04/xmlenc#sha256`. As this is the default value used by the server, setting this property is optional. 
 * `rights`: the set of rights associated with the license. Unused properties can be skipped. Allowed sub-properties are:
   1. `start`: date and time when the license begins.
   1. `end`: date and time when the license ends.
