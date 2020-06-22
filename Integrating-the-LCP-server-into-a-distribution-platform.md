@@ -2,7 +2,7 @@ Integrating the LCP server in an existing library or distribution platform is qu
 
 ## Enable storing data resulting from encryption in the License Server
 
-Every incoming publication is encrypted by a service external to the License Server, for instance the [Encryption Tool](https://github.com/readium/readium-lcp-server/wiki/Encryption-tool) provided as open-source. 
+Every incoming publication is encrypted by a service external to the License Server, for instance the [Encryption Tool](https://github.com/readium/readium-lcp-server/wiki/Encryption-tool) provided as open-source. If the "frontend server" is installed (here used as a middleware), you can also [Post a publication and encrypt it](https://github.com/readium/readium-lcp-server/wiki/Test-Frontend-API#post-a-publication-to-the-server) using a REST method.  
 
 This external service must use the [Store Method](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#store-the-data-resulting-from-an-external-encryption) after processing each file, so that the License Server can generate licenses to this content. 
 
