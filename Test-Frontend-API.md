@@ -36,19 +36,6 @@ __Return:__
 
 This method calls the License Server with a request for an existing license. 
 
-
-## Fetch a protected publication using a license identifier
-
-**GET \<FrontBaseURL>/api/v1/licenses/\<license_id>/publication**
-
-__Return:__
-* 200 + licensed publication (EPUB): ok
-* 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
-* 5xx: internal error (type http://readium.org/license-status-document/error/server)
-
-This method calls the License Server with a request for an existing licensed publication. 
-
-
 ## Post a publication to the server
 
 **POST \<FrontBaseURL>/publicationUpload**
