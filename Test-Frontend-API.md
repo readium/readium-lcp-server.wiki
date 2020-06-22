@@ -5,19 +5,21 @@ The Test Frontend is split into two parts:
 * A server part written in Go, which act as a middleware between a user interface and the License Server. 
 * A client part written in Typescript and React, which is a pure user interface.
 
-The Test Frontend Server offer a set of REST methods which are used by the client part, but may also be used by any other REST client:
+The Test Frontend Server exposes a set of REST methods which are used by the client part, but may also be used by any other REST client:
 
 * Create, update, list and delete users.
 * Create, update, list and delete encrypted publications.
 * Let a user acquire a publication.
-* Let a user generate and fetch a license or a protected publication.
+* Let a user generate and fetch a license.
 * Fetch an up-to-date license by its identifier. 
+
+Some of these REST API endpoints are not documented; they'll be if needed. 
 
 For each publication, the frontend stores:
 * Identifier
 * Title
 
-For each customer, the frontend stores: 
+For each user, the frontend stores: 
 * Identifier
 * Email 
 * Name
