@@ -14,7 +14,7 @@ The frontend server must store the license identifier and associate it to a purc
 
 ## Use HTTPS to access to the Status Document Server
 
-The License Status Server is accessible from the Web, therefore, for security reasons, the provider has a requirement to use an HTTPS URL for accessing its services.  
+The License Status Server is accessible from the Web, therefore, for security reasons, the provider has a requirement to use an HTTPS URL for accessing its services. This is part of the [Content Conformance section](https://readium.org/lcp-specs/releases/lsd/latest#21-content-conformance) in the Readium License Status Document specification. 
  
 ## Allow fetching licenses by their identifier from the Web, via HTTPS 
 
