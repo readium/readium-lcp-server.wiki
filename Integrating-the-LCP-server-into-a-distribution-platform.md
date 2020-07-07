@@ -10,9 +10,9 @@ If the "frontend server" is installed, you can alternatively [Post a non-encrypt
 
 ## Connect your distribution platform to the license server 
 
-Each time a user acquires a publication, the frontend platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The frontend platform must pass as a payload some user information (level of details chosen by the provider), the user passphrase hint and hash and the rights which will be inserted in the license. It gets a new license in return. 
+Each time a user acquires a publication, you distribution platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The distribution platform must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash plus the rights which will be inserted in the license. The distribution platform gets a new license in return. 
 
-The frontend server must store the license identifier and associate it to a purchase (which is itself associated with a user and a publication) for future use.
+The distribution platform must then store the license identifier and associate it with the user purchase for future use.
 
 ## Use HTTPS to access to the Status Document Server
 
@@ -22,7 +22,7 @@ The License Status Server is accessible from the Web, therefore, for security re
 
 The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
 
-As the License Server is not accessible from the Web, the provider must put in place in its frontend platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Such service will request the frontend database, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server. It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
+As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server. It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
@@ -44,7 +44,7 @@ So there is no "best" solution, LCP is very flexible and you'll have to choose t
 
 ## Give access to a helper page
 
-Users will forget their passphrase. Whatever passphrase is chosen and whatever hint is displayed, some users will need a way to get their passphrase back. But as it is personal information, you as a provider should not store this passphrase in clear: you will store instead the passphrase *hash* in your frontend platform, so that it can request licenses to the License Server.
+Users will forget their passphrase. Whatever passphrase is chosen and whatever hint is displayed, some users will need a way to get their passphrase back. But as it is personal information, you as a provider should not store this passphrase in clear: you will store instead the passphrase *hash* in your distribution platform, so that it can request licenses to the License Server.
 
 This is why the URL of a helper page should be present in each license. This link is indicated in the License Server configuration via the property `license/links/hint`. The corresponding resource should be an html page which gives advice on how to change the passphrase. After such change, the status document will indicate that the license has been updated and, if the user is online, he will be able to open his publications with the new passphrase. 
 
