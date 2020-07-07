@@ -8,7 +8,7 @@ This external service must use the [Store Method](https://github.com/readium/rea
 
 If the "frontend server" is installed, you can alternatively [Post a non-encrypted publication](https://github.com/readium/readium-lcp-server/wiki/Test-Frontend-API#post-a-publication-to-the-server)  to this server: the publication will be automatically encrypted and the License Server notified immediately. The "frontend server" is used in this case as an encryption middleware.
 
-## Connect your frontend platform to the license server 
+## Connect your distribution platform to the license server 
 
 Each time a user acquires a publication, the frontend platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The frontend platform must pass as a payload some user information (level of details chosen by the provider), the user passphrase hint and hash and the rights which will be inserted in the license. It gets a new license in return. 
 
