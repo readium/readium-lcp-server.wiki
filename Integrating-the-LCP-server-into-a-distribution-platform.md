@@ -6,26 +6,38 @@ Every incoming publication is encrypted by a service external to the License Ser
 
 This external service must use the [Store Method](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#store-the-data-resulting-from-an-external-encryption) of the License Server after encrypting each file, so that the License Server can then generate licenses for this content. 
 
-If the "frontend server" is installed, you can alternatively [Post a non-encrypted publication](https://github.com/readium/readium-lcp-server/wiki/Test-Frontend-API#post-a-publication-to-the-server)  to this server: the publication will be automatically encrypted and the License Server notified immediately. The "frontend server" is used in this case as an encryption middleware.
+If the "test frontend server" is installed, you can alternatively [Post a non-encrypted publication](https://github.com/readium/readium-lcp-server/wiki/Test-Frontend-API#post-a-publication-to-the-server)  to this server: the publication will be automatically encrypted and the License Server notified immediately. The "test frontend server" is used in this case as an encryption middleware.
 
 ## Connect your distribution platform to the license server 
 
-Each time a user acquires a publication, you distribution platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The distribution platform must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash plus the rights which will be inserted in the license. The distribution platform gets a new license in return. 
+Your distribution platform must at least integrate four methods of the LCP server API: 
+
+### Generate a new license
+
+Each time a user acquires a publication, your distribution platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The distribution platform must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash plus the rights which will be inserted in the license. The distribution platform gets a new license in return. 
 
 The distribution platform must then store the license identifier and associate it with the user purchase for future use.
+
+### Allow fetching licenses by their identifier from the Web, via HTTPS 
+
+The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
+
+As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server). It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
+
+The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
+
+### Check overshared licenses
+
+A backend system developed by the provider will retrieve from the License Status Server the [list of all licences which seem overshared](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#list-licenses-statuses-with-a-filter). The provider can choose how many devices must be registered to a license for an item to be returned. This paginated list is contains a license id, a status, a device count. Using this information, the provider can decide to revoke or not these licenses.
+
+### Revoke a license
+
+A backend system developed by the provider will revoke a license by calling the [revocation service](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license) of the License Status Server. A revoked license cannot be un-revoked. 
 
 ## Use HTTPS to access to the Status Document Server
 
 The License Status Server is accessible from the Web, therefore, for security reasons, the provider has a requirement to use an HTTPS URL for accessing its services. This is part of the [Content Conformance section](https://readium.org/lcp-specs/releases/lsd/latest#21-content-conformance) in the Readium License Status Document specification. 
  
-## Allow fetching licenses by their identifier from the Web, via HTTPS 
-
-The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
-
-As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server. It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
-
-The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
-
 ## Consider caching encrypted EPUB files
 
 EPUB or PDF files are encrypted once and exposed on the Web, so that reading applications can easily download them. They can be exposed on the Web because they are AES-256 encrypted; without the proper key, they cannot be open. 
