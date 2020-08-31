@@ -12,13 +12,13 @@ If the "test frontend server" is installed, you can alternatively [Post a non-en
 
 Your distribution platform must at least integrate four methods of the LCP server API: 
 
-### Generate a new license
+### Generate a new license from the provider's backend
 
 Each time a user acquires a publication, your distribution platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The distribution platform must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash plus the rights which will be inserted in the license. The distribution platform gets a new license in return. 
 
 The distribution platform must then store the license identifier and associate it with the user purchase for future use.
 
-### Allow fetching licenses by their identifier from the Web, via HTTPS 
+### Fetch an existing license from client apps
 
 The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
 
@@ -26,11 +26,11 @@ As the License Server is not accessible from the Web, the provider must put in p
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
-### Check overshared licenses
+### Check overshared licenses from the provider's backend
 
 A backend system developed by the provider will retrieve from the License Status Server the [list of all licences which seem overshared](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#list-licenses-statuses-with-a-filter). The provider can choose how many devices must be registered to a license for an item to be returned. This paginated list is contains a license id, a status, a device count. Using this information, the provider can decide to revoke or not these licenses.
 
-### Revoke a license
+### Revoke a license from the provider's backend
 
 A backend system developed by the provider will revoke a license by calling the [revocation service](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license) of the License Status Server. A revoked license cannot be un-revoked. 
 
