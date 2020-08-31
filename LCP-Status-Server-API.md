@@ -113,7 +113,7 @@ __Note 1:__ in the absence of the end parameter in the request, the default numb
 
 __Note 2:__ the potential rights end parameter is initialized at the time the license is added to the LSD server. The corresponding number of days is the max value between a/ the value of renting_days in the configuration file and b/ the number of days passed as the "end" parameter of the method. If means that if renting_days is lower than end, no renewal is possible (potential_rights_end equals the initial end of the loan).  
 
-## List licenses statuses with a filter 
+## Check overshared licenses
 
 __Private method.__
 
