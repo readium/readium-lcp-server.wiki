@@ -22,7 +22,9 @@ The distribution platform must then store the license identifier and associate i
 
 The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
 
-As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server). It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
+As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Let's call it a **License Fetcher**. 
+
+Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server). It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
@@ -34,9 +36,11 @@ A backend system developed by the provider will retrieve from the License Status
 
 A backend system developed by the provider will revoke a license by calling the [revocation service](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license) of the License Status Server. A revoked license cannot be un-revoked. 
 
-## Use HTTPS to access to the Status Document Server
+## Use HTTPS to access to the Status Document Server and the License Fetcher
 
-The License Status Server is accessible from the Web, therefore, for security reasons, the provider has a requirement to use an HTTPS URL for accessing its services. This is part of the [Content Conformance section](https://readium.org/lcp-specs/releases/lsd/latest#21-content-conformance) in the Readium License Status Document specification. 
+The License Status Server and the License Fetcher are accessible from the Web, therefore, for security reasons, each provider has a requirement to use HTTPS URLs for accessing their services. This is part of the [Content Conformance section](https://readium.org/lcp-specs/releases/lsd/latest#21-content-conformance) in the Readium License Status Document specification. 
+
+To setup HTTPS, you may consider using an NGINX reverse-proxy. There are many how-to for this free software, and its configuration is quite easy. If you're not using TCP port 80 for the Status Document Server, a proper configuration of the reverse-proxy will enable you to show to the Web clean URLs with no TCP port indication.   
  
 ## Consider caching encrypted EPUB files
 
@@ -44,13 +48,13 @@ EPUB or PDF files are encrypted once and exposed on the Web, so that reading app
 
 If your distribution platform is successful, these files will be downloaded hundreds of time and they can be large. Therefore you may decide to use some caching mechanism to optimise HTTP downloads. It can be a Varnish, it can be a Cloud CDN, that's your call. But customers may thank you for that.  
 
-## Consider enabling the retrieval of LCP protected EPUBs
+## Think carefully before activating the retrieval of Licensed Publications
 
 The optimum process is to let an LCP compliant reading application fetch a license and do what is necessary to download the encrypted content exposed on a Web server somewhere. If you are a bookseller or public library, this is possible if you give users an access to a personal OPDS feed full of LCP licenses. An application capable of processing these licenses will then offer a wonderful experience to its user, who will only have to select a title, select "install" (or "import", "download" ...), wait until it's done, read. 
 
 But what if you can only offer from your website a link to each publication the user has acquired, ready for download on a desktop computer or mobile device? A basic solution is to enable the download of `.lcpl` licenses, and ask users to import these small files into an LCP compliant reading application. This is what Adobe has proposed for years with `.acsm`. The downside is that many users will not know what to do with such files and you'll have to document that they can be imported in any LCP compliant reading app (no "ADE" involved). 
 
-An alternative solution is to prepare a protected EPUB **server side** by embedding the license inside the encrypted EPUB file. Then give the user access to this `.epub` file, ready for download. The advantage is that users will know that this `.epub` file _is_ the ebook they are expecting. The downside is that you will loose the efficiency of the cache you may have applied to all encrypted EPUB files; that your server will have to do some I/O-intensive processing; that some users will try to open this .epub in e.g. iBooks, which will refuse it.
+An alternative solution is to prepare a Licensed Publication **server side** by embedding the license inside the encrypted EPUB file. Then give the user access to this `.epub` file, ready for download. The advantage is that users will know that this `.epub` file _is_ the ebook they are expecting. The downside is that you will loose the efficiency of the cache you may have applied to all encrypted EPUB files; that your server will have to do some I/O-intensive processing; that some users will try to open this .epub in e.g. iBooks, which will refuse it.
 
 So there is no "best" solution, LCP is very flexible and you'll have to choose the solution that fits your needs.  
 
