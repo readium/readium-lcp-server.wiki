@@ -20,7 +20,7 @@ LCP services must be closely interfaced with the Provider Server.
 
 The Provider Server (i.e. the system Bookseller, Public Library or Distributor implements for handling its catalog of ebooks, users and purchases or loans) and LCP Status Server must be accessible from the Web. The LCP License Server must be hidden from the Web and only accessible from the Provider Server and Encryption Tool with proper authentication. 
 
-In order to facilitate testing, we also provide a __Test Frontend__ server module and its Angular.js client, which mimics a Provider Frontend. This Test Frontend should not be used in production: as its name indicates, it is only used for testing the LCP solution more easily. 
+In order to facilitate testing, we also provide a __Test Frontend__ server module and its Angular.js client, which mimics a Provider Server. This Test Frontend should not be used in production: as its name indicates, it is only used for testing the LCP solution more easily. 
 
 The Provider Server
 ===================
