@@ -14,7 +14,7 @@ Your distribution platform must at least integrate four methods of the LCP serve
 
 ### Generate a new license
 
-Each time a user acquires a publication, your distribution platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#generate-a-license). The distribution platform must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash plus the rights which will be inserted in the license. The distribution platform gets a new license in return. 
+Each time a user acquires a publication, your distribution platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license). The distribution platform must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash plus the rights which will be inserted in the license. The distribution platform gets a new license in return. 
 
 The distribution platform must then store the license identifier and associate it with the user purchase for future use.
 
@@ -24,7 +24,7 @@ The client app will request a license by it id (from the link in the status doc)
 
 As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Let's call it a **License Fetcher**. 
 
-Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server). It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
+Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server). It will then call the Licence Server to [fetch a license by its id](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-existing-license) and will return the license to the caller application.
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
