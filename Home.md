@@ -14,7 +14,7 @@ This open-source server software is split into three parts:
 * __LCP License Server__: the server module which generates LCP licenses.
 * __LCP Status Server__: the server module which generates LCP license status documents, handles device activation, lending returns and renewals, license revocation.
 
-LCP services must be closely interfaced with the Provider Server.
+The LCP License Server must be closely interfaced with the __Provider Server__. Please read carefully the notes below and the instructions relative to the [integration of the LCP Server into a distribution platform](https://github.com/readium/readium-lcp-server/wiki/Integrating-the-LCP-server-into-a-distribution-platform).
 
 [[https://edrlab.org/public/img/LCP-arch-general.png|alt=General architecture]]
 
