@@ -27,8 +27,8 @@ The Provider Server
 
 The Provider Server (Bookseller's website, Library's circulation manager ...) must be able to: 
 
-1) request from the License Server the generation of a license when a user acquires a publication. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license).
-2) request from the License Server an existing license, using the license identifier as a key, when a client device requests an updated license. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-existing-license).
+1) request from the License Server the generation of a license, using the publication identifier as a key, when a user acquires a publication. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license).
+2) request from the License Server an existing license, using the license identifier as a key, when a client device requests an up-to-date license. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-existing-license).
 
 The Provider Server, or a separate tool developed by the provider, should also be able to use the Status Server API in order to:
 * Check which licenses are used by a large number of devices. [API details here](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#list-licenses-statuses-with-a-filter).
@@ -42,14 +42,13 @@ How to integrate these modules?
 
 1) Install the servers: the installation steps and server configuration are listed in the home page of this project. 
 
-
 2) [Integrate these servers into your infrastructure](Integrating-the-LCP-server-into-an-existing-solution), a.k.a the Provider Server. 
 
 3) Start the LCP License Server and LCP Status Server.
 
-4) Batch encrypt your ebooks.
+4) Batch encrypt your ebooks. You can use the [encryption tool](Encryption-tool) provided as open-source as a command line tool or embed it in any workflow you like. 
 
-You can use the [encryption tool](Encryption-tool) provided as open-source as a command line tool or embed it in any workflow you like. 
+Note: that publications encrypted using the encryption tool are not visible from the Test Frontend (which has an embedded encryption service). 
 
 Interactions between the different modules
 ====================
