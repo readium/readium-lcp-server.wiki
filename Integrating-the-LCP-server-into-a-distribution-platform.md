@@ -18,6 +18,10 @@ Each time a user acquires a publication, your distribution platform must call th
 
 The distribution platform must then store the license identifier and associate it with the user purchase for future use.
 
+The database of your distribution platform must therefore have a structure similar to the following: 
+
+![CMS database structure, transaction, user, publication](https://edrlab.org/public/img/LCP-CMS-database-1.png)
+
 ### Fetch an existing license
 
 The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
@@ -28,7 +32,7 @@ Such service will request the database of the distribution platform, get some in
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
-Those using the Test Frontend Server will find that [this server provides such a service](https://github.com/readium/readium-lcp-server/wiki/Test-Frontend-API#fetch-an-existing-license) . 
+Those using the Test Frontend Server will find that [this server provides such a service](https://github.com/readium/readium-lcp-server/wiki/Test-Frontend-API#fetch-an-existing-license). 
 
 ### Check overshared licenses
 
