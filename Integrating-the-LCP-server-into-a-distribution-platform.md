@@ -20,7 +20,7 @@ The distribution platform must then store the license identifier and associate i
 
 The database of your distribution platform must therefore have a structure similar to the following: 
 
-![CMS database structure, transaction, user, publication](https://edrlab.org/public/img/LCP-CMS-database-1.png)
+![CMS database structure, transaction, user, publication](https://edrlab.org/public/img/LCP-CMS-database.png)
 
 ### Fetch an existing license
 
