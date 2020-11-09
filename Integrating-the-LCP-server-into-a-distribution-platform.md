@@ -18,7 +18,7 @@ Each time a user acquires a publication, your distribution platform must call th
 
 The distribution platform must then store the license identifier and associate it with the user purchase for future use.
 
-The database of your distribution platform must therefore have a structure similar to the following: 
+The database of your distribution platform must therefore have a structure similar to this: 
 
 ![CMS database structure, transaction, user, publication](https://edrlab.org/public/img/LCP-CMS-database.png)
 
