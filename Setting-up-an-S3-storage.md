@@ -1,4 +1,4 @@
-Some integrators have been unable to setup an S3 storage for encrypted publications. While there is no secret there and reading the AWS documentation is sufficient to manage a proper install, this document in a quick "how-to" on the subject. 
+Some integrators have been unable to setup an S3 storage for encrypted publications. S3 storage in the LCP server is managed via the official [AWS SDK stored on Github](https://github.com/aws/aws-sdk-go/). This document is a quick "how-to", extracted from the AWS SDK documentation. 
 
 - First, [create an AWS account](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).
 - To start with, [follow this tutorial](https://aws.amazon.com/getting-started/hands-on/backup-files-to-amazon-s3/) to get used to the AWS console. 
