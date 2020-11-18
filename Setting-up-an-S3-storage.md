@@ -87,6 +87,11 @@ $ go run s3test.go -b edrlab-lcp-storage -k moby-dick.epub -d 10m < moby-dick.ep
 
 # Configure properly the LCP server 
 
-Read the README
+Read carefully the [LCP Server configuration page](https://github.com/readium/readium-lcp-server/blob/master/README.md). 
 
+A few S3 parameters are used in the codebase but not described in the configuration page, because they don't seem to be used in practice. 
+
+This is the case for the `token` parameter, described in [AWS Temporary Security Credentials in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) and potentially used if credentials are defined in the configuration file, by a call to [NewsStaticCredentials](https://docs.aws.amazon.com/sdk-for-go/api/aws/credentials/#NewStaticCredentials).  
+
+This is also the case for the `disable_ssl` and `path_style` parameters, for which some explanations can be found [here](https://docs.aws.amazon.com/cli/latest/reference/) and [here](https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/). 
 
