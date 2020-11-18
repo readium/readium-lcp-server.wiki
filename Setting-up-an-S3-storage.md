@@ -77,8 +77,10 @@ Copy/paste the sample in s3test.go in a gospace/src/s3test folder (replace "gosp
 
 Copy an epub file (e.g. moby-dick.epub) into this test folder.
 
+```
 $ cd /Users/laurentlemeur/work/gospace/src/s3test
 $ go run s3test.go -b edrlab-lcp-storage -k moby-dick.epub -d 10m < moby-dick.epub
+```
 
 -> is now fetchable via something like https://edrlab-lcp-storage.s3.eu-west-3.amazonaws.com/moby-dick.epub
 (the exact URL is found in the AWS console, object screen).
