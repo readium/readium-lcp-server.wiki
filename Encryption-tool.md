@@ -8,7 +8,7 @@ __Parameters:__
 * __input__: file path of the source epub file. The utility can load files from a file system or an http(s) server (via GET).
 * __[-storage]__: optional, final storage of the encrypted publication, absolute file system path or S3 bucket. In the S3 case, the syntax is "s3:" + the AWS region (e.g. "eu-west-3") + ":" + the S3 bucket name (e.g. "lcp-storage").
 * __[-url]__: required if "-storage" is used (unused if not); base url associated with the storage (e.g. "https://lcp-storage.s3.eu-west-3.amazonaws.com").
-* __[-output]__: optional; target path of the encrypted publication before it is moved to its final storage. If not set, the temporary file will be created into the current directory. If the encrypted publication is not stored by the lcpencrypt utility, this path must be directly accessible from the LCP server (i.e. be on a shared network drive).
+* __[-output]__: optional, used as an alternative to "storage" (don't use both); target path of the encrypted publication before it is moved to its final storage by the License Server. If not set, the temporary file will be created into the current directory. If the encrypted publication is not stored by the lcpencrypt utility, this path must be directly accessible from the LCP server (i.e. be on a shared network drive).
 * __[-contentid]__: optional, content identifier. if omitted a uuid is generated.
 * __[-lcpsv]__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
 * __[-login]__: required if -lcpsv is used; login used to connect to the license server.
