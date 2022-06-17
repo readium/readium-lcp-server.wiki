@@ -91,7 +91,7 @@ The json struct contains:
 * content-id: content identifier 
 * content-encryption-key: content encryption key
 * storage-mode: indication of the way the encrypted content is stored: 0 = not stored yet; 1 = stored on S3; 2 = stored in a file system.  
-* protected-content-location: absolution URL or file path of the encrypted content
+* protected-content-location: absolute URL (cf recommended use) or temporary path (cf legacy use) of the encrypted content
 * protected-content-disposition: original file name
 * protected-content-type: media type of the encrypted content
 * protected-content-length: size of the encrypted content
