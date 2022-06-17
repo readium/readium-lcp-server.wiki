@@ -88,14 +88,14 @@ The encryption tool is using PUT on <lcpsv>/content/<content-id> with a json str
  
 The json struct contains:
 
-* content-id: content identifier 
-* content-encryption-key: content encryption key
+* content-id: content identifier.
+* content-encryption-key: content encryption key.
 * storage-mode: indication of the way the encrypted content is stored: 0 = not stored yet; 1 = stored on S3; 2 = stored in a file system.  
-* protected-content-location: absolute URL (cf recommended use) or temporary path (cf legacy use) of the encrypted content
-* protected-content-disposition: original file name
-* protected-content-type: media type of the encrypted content
-* protected-content-length: size of the encrypted content
-* protected-content-sha256: hash of the encrypted content
+* protected-content-location: absolute URL (cf recommended use) or temporary file path (cf legacy use) of the encrypted publication.
+* protected-content-disposition: original file name.
+* protected-content-type: media type of the encrypted content.
+* protected-content-length: size of the encrypted content.
+* protected-content-sha256: hash of the encrypted content.
 
 See[ the corresponding License Server API method](https://github.com/readium/readium-lcp-server/wiki/License-Server-API#store-the-data-resulting-from-an-external-encryption)
 
