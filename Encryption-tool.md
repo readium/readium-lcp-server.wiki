@@ -23,15 +23,13 @@ The encryption tool stores the encrypted file in its target storage location and
 * __input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
 * __[-contentid]__: unique identifier of the encrypted publication. If omitted, a uuid is generated.
 * __[-storage]__: target location of the encrypted publication, without filename. File system path or S3 bucket. See below some details on the format. 
-* __[-url]__: base url associated with the storage, without filename.
+* __[-url]__: base url associated with the storage, without filename. It must end with a slash. 
 * __[-temp]__: optional, working folder for temporary files.
 * __[-lcpsv]__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
 * __[-login]__: required if -lcpsv is used; login used to connect to the license server.
 * __[-password]__: required if -lcpsv is used; password used to connect to the license server.
 
 ### Format of the __-storage__ parameter
-
-If the encrypted publication is stored in a file system directory, the path must end with a slash (or backslash on Windows). 
 
 If the encrypted publication is stored in an S3 bucket, the syntax is "s3:" + the AWS region (e.g. "eu-west-3") + ":" + the S3 bucket name (e.g. "lcp-storage").
 
