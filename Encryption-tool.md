@@ -16,7 +16,7 @@ The encryption tool currently supports:
 
 ## Recommended Use
 
-The recommended processing is to make the encryption tool store the encrypted file in its target storage location and notify the LCP license server of this new encrypted publication. 
+The encryption tool stores the encrypted file in its target storage location and notifies the license server of this new encrypted publication. 
 
 ### Parameters:
 
@@ -24,6 +24,7 @@ The recommended processing is to make the encryption tool store the encrypted fi
 * __[-contentid]__: unique identifier of the encrypted publication. If omitted, a uuid is generated.
 * __[-storage]__: target location of the encrypted publication, without filename. File system path or S3 bucket. See below some details on the format. 
 * __[-url]__: base url associated with the storage, without filename.
+* __[-temp]__: optional, working folder for temporary files.
 * __[-lcpsv]__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
 * __[-login]__: required if -lcpsv is used; login used to connect to the license server.
 * __[-password]__: required if -lcpsv is used; password used to connect to the license server.
@@ -45,18 +46,21 @@ __The encryption tool will:__
 * Upload the protected file to the target location, exits on error if the process aborts.  
 * Optionally, send a notification to the license server.
 
-__ The license server will:__
+__The license server will:__
 
 * Store the unique identifier and the url of the encrypted file in its database.
 * use this information to populate the licenses it generates.
 
 ## Legacy Use
 
+The encryption tool stores the encrypted file in a temporary storage location and notifies the LCP license server of this new encrypted publication. The license server moves the encrypted file to its final storage location, which is static and set by configuration. 
+
 ### Parameters:
 
 * __input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
 * __[-contentid]__: optional, unique identifier of the encrypted publication. if omitted a uuid is generated.
 * __[-output]__: temporary location of the encrypted publication. This is a directory path, without filename. This path must be directly accessible from the license server (i.e. it must be on a shared network drive). If not set, the encrypted publication will be temporarily created into the current directory. 
+* __[-temp]__: optional, working folder for temporary files.
 * __[-lcpsv]__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
 * __[-login]__: required if -lcpsv is used; login used to connect to the license server.
 * __[-password]__: required if -lcpsv is used; password used to connect to the license server.
@@ -72,11 +76,11 @@ __The encryption tool will:__
 * Upload the protected file to the output directory, exits on error if the process aborts.  
 * Optionally, send a notification to the license server.
 
-__ The license server will:__
+__The license server will:__
 
 * Move the encrypted file to its target storage location (as per its configuration).
 * Store the unique identifier and the name of the encrypted file in its database.
-* use this information to populate the licenses it generates.
+* use this information and the static configuration of the target url of the publication to populate the licenses it generates.
 
 ## Format of the JSON payload sent to the license server
 
