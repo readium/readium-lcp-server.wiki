@@ -24,6 +24,7 @@ The encryption tool stores the encrypted file in its target storage location and
 * __[-contentid]__: unique identifier of the encrypted publication. If omitted, a uuid is generated.
 * __[-storage]__: target location of the encrypted publication, without filename. File system path or S3 bucket. See below some details on the format. 
 * __[-url]__: base url associated with the storage, without filename. It must end with a slash. 
+* __[-filename]__:optional, file name of the encrypted publication; if omitted, contentid is used as a file name.
 * __[-temp]__: optional, working folder for temporary files.
 * __[-lcpsv]__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
 * __[-login]__: required if -lcpsv is used; login used to connect to the license server.
