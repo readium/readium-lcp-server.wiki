@@ -51,7 +51,9 @@ __Return:__
 
 ## Fetch an encrypted publication
 
-This method fetches the encrypted publication previously stored by the License Server.
+This method fetches the encrypted publication previously stored by the License Server. 
+
+Warning: It does not return anything if the encryption tools manages the storage of the encrypted publication.
 
 Note that an encrypted publication is not associated with any LCP license; this is the result of the initial encryption process applied by e.g. the LCP encryption tool. Do not confuse it with a licensed publication. 
 
@@ -164,6 +166,8 @@ __Note:__
 ## Generate a licensed publication 
 
 This method generates a license from the data resulting from a user transaction on the provider frontend, and embeds the license in the encrypted publication identified in the request. 
+
+Warning: It does not return anything if the encryption tools manages the storage of the encrypted publication.
 
 The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created in the provider frontend. 
 
