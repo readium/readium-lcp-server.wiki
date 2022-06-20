@@ -47,7 +47,8 @@ __The encryption tool will:__
 __The license server will:__
 
 * Store the unique identifier and the url of the encrypted file in its database.
-* use this information to populate the licenses it generates.
+* Use this information to populate the licenses it generates.
+* Not be able to [return an encrypted publication](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-encrypted-publication) or [generate a licensed publication](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-licensed-publication), as it does not manage the stored publication.
 
 ## Legacy Use
 
@@ -78,7 +79,8 @@ __The license server will:__
 
 * Move the encrypted file to its target storage location (as per its configuration).
 * Store the unique identifier and the name of the encrypted file in its database.
-* use this information and the static configuration of the target url of the publication to populate the licenses it generates.
+* Use this information and the static configuration of the target url of the publication to populate the licenses it generates.
+* Be able to [return an encrypted publication](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-an-encrypted-publication) and [generate a licensed publication](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-licensed-publication).
 
 ## Format of the JSON payload sent to the license server
 
