@@ -27,6 +27,7 @@ Payload: it is a json payload structured like:
 ```json
 {
   "content-id" : "<value>",
+  "storage-mode" : <value>,
   "content-encryption-key" : "<value>",
   "protected-content-location" : "<value>",
   "protected-content-length" : "<value>",
