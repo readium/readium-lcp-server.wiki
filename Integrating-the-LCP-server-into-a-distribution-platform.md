@@ -70,5 +70,24 @@ Users will forget their passphrase. Whatever passphrase is chosen and whatever h
 
 This is why the URL of a helper page should be present in each license. This link is indicated in the License Server configuration via the property `license/links/hint`. The corresponding resource should be an html page which gives advice on how to change the passphrase. After such change, the status document will indicate that the license has been updated and, if the user is online, he will be able to open his publications with the new passphrase. 
 
+## Option: manage renew requests using your own rules
+
+By default, if the `renew` parameter of the `license_status` section of the configuration is set ([details here](https://github.com/readium/readium-lcp-server#license_status-section)), License Status documents embed a renew link which references the License Status Server via [its standard API method](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#process-a-lending-renewal). This is a templated url: the client can provide an end date-time, and it should provide a client id and name.
+
+The License Status Server accepts renew request if they do not exceed the value of the `renew_days` parameter of the same section of the configuration. 
+
+A provider may prefer to handle renew requests using its own rules, e.g. disallow a loan extension if there is a waiting queue or if the ebook is recent. This is the reason why the configuration provides two optional parameters: 
+
+- If `renew_page_url` is set, "renew" links in the status document will take this value, which references an html page of the distribution platform of the provider. Human interactions are expected (like filling a form). These interactions should ultimately result in an updated License Status or a failure message. 
+- If `renew_manager_url` is set, "renew" links in the status document will take this value, which references a REST endpoint on the distribution platform of the provider; the provider will return an updated License Status or a failure message.
+
+In both cases, 
+- if the rules setup by the provider conclude in a failure, the provider must send back to the client an error consisting of an http code specified in the LSD specification (400 if the request is erroneous, 403 if the renewal period is incorrect, 404 if the license was not found, 5xx in case of an internal server error) and a Problem Details JSON object as defined in [[RFC7807](https://readium.org/lcp-specs/releases/lsd/latest#normative-references)].
+- if the rules setup by the provider conclude in a possible loan extension, the provider must call the License Status Server via [its standard API method](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#process-a-lending-renewal), including the expected query string parameters, and forward back to the client its return message. 
+
+
+  
+
+
 
  
