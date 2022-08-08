@@ -11,7 +11,7 @@ The encryption tool currently supports:
 - EPUB 2
 - EPUB 3 (including with embedded multimedia content)
 - PDF
-- Readium Web Publications ([specification](https://readium.org/webpub-manifest/)) archived using the Readium Packaging Format ([specification](https://readium.org/webpub-manifest/packaging.html)). This includes Audiobooks ([specification](https://readium.org/webpub-manifest/profiles/audiobook.html)), Digital visual Narratives ([specification](https://readium.org/webpub-manifest/profiles/divina.html)) and (X)HTML based Publications ([specification](https://readium.org/webpub-manifest/profiles/epub.html)).
+- Readium Packages, i.e. Readium Web Publications ([specification](https://readium.org/webpub-manifest/)) archived using the Readium Packaging Format ([specification](https://readium.org/webpub-manifest/packaging.html)). This includes Audiobooks ([specification](https://readium.org/webpub-manifest/profiles/audiobook.html)), PDF files embedded in Readium Packages, Digital visual Narratives ([specification](https://readium.org/webpub-manifest/profiles/divina.html)) and (X)HTML based Publications ([specification](https://readium.org/webpub-manifest/profiles/epub.html)).
 - W3C Audiobooks ([specification](https://www.w3.org/TR/audiobooks/)) packaged as LPF files (([specification](https://www.w3.org/TR/lpf/)))
 
 ## Recommended Use
