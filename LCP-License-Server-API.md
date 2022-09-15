@@ -67,9 +67,9 @@ __Return:__
 
 ## Generate a license 
 
-This method generates a license from the data resulting from a user transaction on the provider frontend. 
+This method generates a license from the data resulting from a user transaction on the content management system. 
 
-The provider frontend passes the following  arguments:
+The caller passes the following  arguments:
 * The provider identifier (a URL),
 * User information the provider wants to embed in the license (id, name, email; optional),
 * The (hashed) passphrase and corresponding user hint
@@ -166,13 +166,13 @@ __Note:__
 
 ## Generate a licensed publication 
 
-This method generates a license from the data resulting from a user transaction on the provider frontend, and embeds the license in the encrypted publication identified in the request. 
+This method generates a license from the data resulting from a user transaction on the content management system, and embeds the license in the encrypted publication identified in the request. 
 
-Warning: It does not return anything if the encryption tools manages the storage of the encrypted publication.
+Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
 
-The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created in the provider frontend. 
+Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the content management system. 
 
-The resulting stream should be returned to the provider frontend. The frontend may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
+The resulting stream should be returned to the caller. The CMS may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
 
 **POST \<LCPbaseURL>/contents/\<content_id>/publication**
 
@@ -187,7 +187,7 @@ __Return:__
 
 This method returns a license, using its identifier as key.
 
-The provider frontend must pass the following user information:
+The caller must pass the following user information:
 * passphrase hash, 
 * passphrase hint,  
 * any user information the provider wants embedded in the license (an exception is the user id, which has been passed to the License Server when the license was generated and does not need to be repeated here).
@@ -224,7 +224,11 @@ __Return:__
 
 This method returns a licensed publication, using its license identifier as key.
 
-The resulting stream is returned to the frontend. The frontend may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
+Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
+
+Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the provider's content management system. 
+
+The resulting stream is returned to the caller. The caller may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
 
 **POST \<LCPbaseURL>/licenses/\<license_id>/publication**
 
