@@ -79,7 +79,7 @@ The License Status Server accepts renew request if they do not exceed the value 
 A provider may prefer to handle renew requests using its own rules, e.g. disallow a loan extension if there is a waiting queue or if the ebook is recent. This is the reason why the configuration provides two optional parameters: 
 
 - If `renew_page_url` is set, "renew" links in the status document will take this value, which references an html page of the distribution platform of the provider. Human interactions are expected (like filling a form). These interactions should ultimately result in an updated License Status or a failure message. 
-- If `renew_manager_url` is set, "renew" links in the status document will take this value, which references a REST endpoint on the distribution platform of the provider; the provider will return an updated License Status or a failure message.
+- If `renew_custom_url` is set, "renew" links in the status document will take this value, which references a REST endpoint on the distribution platform of the provider; the provider will return an updated License Status or a failure message.
 
 In both cases, 
 - if the rules setup by the provider conclude in a failure, the provider must send back to the client an error consisting of an http code specified in the LSD specification (400 if the request is erroneous, 403 if the renewal period is incorrect, 404 if the license was not found, 5xx in case of an internal server error) and a Problem Details JSON object as defined in [[RFC7807](https://readium.org/lcp-specs/releases/lsd/latest#normative-references)].
