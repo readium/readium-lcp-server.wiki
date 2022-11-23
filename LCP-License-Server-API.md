@@ -164,25 +164,6 @@ __Note:__
 * Licenses are generated to be served as .lcpl file, i.e. outside of their associated publication; this is why the link to the publication is provided. 
 * The use of License Status Documents is mandatory for license providers.
 
-## Generate a licensed publication 
-
-This method generates a license from the data resulting from a user transaction on the content management system, and embeds the license in the encrypted publication identified in the request. 
-
-Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
-
-Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the content management system. 
-
-The resulting stream should be returned to the caller. The CMS may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
-
-**POST \<LCPbaseURL>/contents/\<content_id>/publication**
-
-Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
-
-__Return:__
-* 201+ the licensed publication: Created
-* 400 Bad request 
-* 404 Content not found (type http://readium.org/licensed-content-protection/error/notfound)
-
 ## Fetch a fresh license
 
 This method returns an already existing license, using its identifier as key.
@@ -220,23 +201,6 @@ __Return:__
 * 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
 
 
-## Fetch an existing licensed publication 
-
-This method returns a licensed publication, using its license identifier as key.
-
-Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
-
-Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the provider's content management system. 
-
-The resulting stream is returned to the caller. The caller may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
-
-**POST \<LCPbaseURL>/licenses/\<license_id>/publication**
-
-Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for fetching licenses. 
-
-__Return:__
-* 200+ the licensed publication: ok
-* 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
 
 
 ## List licenses 
@@ -276,7 +240,7 @@ Sample partial license returned by the list request:
 }
 ```
 
-## Get the licenses associated with given content 
+## Get the licenses associated with a given publication 
 
 This method returns a sequence of partial licenses, in ante-chronological order (on date of issue). 
 
@@ -313,4 +277,41 @@ Sample partial license:
   }
 }
 ```
+
+## Generate a licensed publication 
+
+This method generates a license from the data resulting from a user transaction on the content management system, and embeds the license in the encrypted publication identified in the request. 
+
+Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
+
+Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the content management system. 
+
+The resulting stream should be returned to the caller. The CMS may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
+
+**POST \<LCPbaseURL>/contents/\<content_id>/publication**
+
+Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
+
+__Return:__
+* 201+ the licensed publication: Created
+* 400 Bad request 
+* 404 Content not found (type http://readium.org/licensed-content-protection/error/notfound)
+
+## Fetch an existing licensed publication 
+
+This method returns a licensed publication, using its license identifier as key.
+
+Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
+
+Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the provider's content management system. 
+
+The resulting stream is returned to the caller. The caller may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
+
+**POST \<LCPbaseURL>/licenses/\<license_id>/publication**
+
+Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for fetching licenses. 
+
+__Return:__
+* 200+ the licensed publication: ok
+* 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
 
