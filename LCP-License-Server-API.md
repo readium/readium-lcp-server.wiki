@@ -183,9 +183,9 @@ __Return:__
 * 400 Bad request 
 * 404 Content not found (type http://readium.org/licensed-content-protection/error/notfound)
 
-## Fetch an existing license
+## Fetch a fresh license
 
-This method returns a license, using its identifier as key.
+This method returns an already existing license, using its identifier as key.
 
 The caller must pass the following user information:
 * passphrase hash, 
