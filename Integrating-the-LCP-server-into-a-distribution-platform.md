@@ -32,8 +32,6 @@ Such service will request the database of the distribution platform, get some in
 
 The (templated) URL to this service must be inserted in the License Status Server configuration, line `lsd/license_link_url`.
 
-Those using the Test Frontend Server will find that [this server provides such a service](https://github.com/readium/readium-lcp-server/wiki/Test-Frontend-API#fetch-an-existing-license). 
-
 ### Check overshared licenses
 
 A backend system developed by the provider will retrieve from the License Status Server the [list of all licences which seem overshared](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#list-licenses-statuses-with-a-filter). The provider can choose how many devices must be registered to a license for an item to be returned. This paginated list is contains a license id, a status, a device count. Using this information, the provider can decide to revoke or not these licenses.
