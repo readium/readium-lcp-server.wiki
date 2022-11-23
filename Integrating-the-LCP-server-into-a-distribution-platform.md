@@ -22,9 +22,9 @@ The database of your distribution platform must therefore have a structure simil
 
 ![CMS database structure, transaction, user, publication](https://edrlab.org/public/img/LCP-CMS-database.png)
 
-### Fetch an existing license
+### Fetch a fresh license
 
-The client app will request a license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
+The client app will request an existing license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
 
 As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Let's call it a **License Fetcher**. 
 
