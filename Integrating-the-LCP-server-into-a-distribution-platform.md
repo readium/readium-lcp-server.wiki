@@ -26,7 +26,7 @@ The database of your distribution platform must therefore have a structure simil
 
 The client app will request an existing license by it id (from the link in the status doc) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
 
-As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "proxy" service which enables fetching an existing license via an HTTPS (!) GET method. Let's call it a **License Fetcher**. 
+As the License Server is not accessible from the Web, the provider must put in place in its distribution platform a "gateway" service which enables fetching an existing license via an HTTPS (!) GET method. Let's call it a **License Gateway**. 
 
 Such service will request the database of the distribution platform, get some information about the user and its passphrase hint and hash (no need to retrieve the rights associated with the license, they have been saved by the License Server). It will then call the Licence Server to [fetch a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license) and will return the license to the caller application.
 
