@@ -16,13 +16,13 @@ The encryption tool currently supports:
 
 ## Recommended Use
 
-The encryption tool stores the encrypted file in its target storage location and notifies the license server of this new encrypted publication. 
+The encryption tool stores the encrypted file in its target storage location and notifies the license server of the url of this new encrypted publication. The user must provide both a storage location and its corresponding public URL.
 
 ### Parameters:
 
 * __-input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
 * __-storage__: target location of the encrypted publication, without filename. File system path or S3 bucket. See below some details on the format. 
-* __-url__: base url associated with the storage.
+* __-url__: base url associated with the storage. This must be a public URL.
 * __[-contentid]__: optional, unique identifier of the encrypted publication. If omitted, a uuid is generated.
 * __[-filename]__:optional, file name of the encrypted publication; if omitted, contentid is used as a file name.
 * __[-temp]__: optional, working folder for temporary files.
