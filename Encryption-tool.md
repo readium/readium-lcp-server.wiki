@@ -20,7 +20,7 @@ The encryption tool stores the encrypted file in its target storage location and
 
 ### Parameters:
 
-* __input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
+* __-input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
 * __-storage__: target location of the encrypted publication, without filename. File system path or S3 bucket. See below some details on the format. 
 * __-url__: base url associated with the storage.
 * __[-contentid]__: optional, unique identifier of the encrypted publication. If omitted, a uuid is generated.
@@ -57,7 +57,7 @@ The encryption tool stores the encrypted file in a temporary storage location an
 
 ### Parameters:
 
-* __input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
+* __-input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
 * __[-contentid]__: optional, unique identifier of the encrypted publication. if omitted a uuid is generated.
 * __[-output]__: temporary location of the encrypted publication. This is a directory path, without filename. This path must be directly accessible from the license server (i.e. it must be on a shared network drive). If not set, the encrypted publication will be temporarily created into the current directory. 
 * __[-temp]__: optional, working folder for temporary files.
