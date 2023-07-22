@@ -32,11 +32,13 @@ The encryption tool stores the encrypted file in its target storage location and
 
 ### Format of the __storage__ parameter and the corresponding __url__ parameter
 
-If encrypted publications are stored in S3 buckets, the requested syntax is "s3:" + the AWS region (e.g. "eu-west-3") + ":" + the S3 bucket name (e.g. "lcp-storage"). Example: "s3:eu-west-3:lcp-storage". 
+If encrypted publications are stored in Amazon S3 buckets, the requested syntax is "s3:" + the AWS region (e.g. "eu-west-3") + ":" + the S3 bucket name (e.g. "lcp-storage"). Example: "s3:eu-west-3:lcp-storage". 
 
 If encrypted publications are stored in a file system (e.g. a network drive), the syntax depends on the OS on which the Encryption Tool is installed. On MacOS is could be something like "/Volumes/my.org/www/lcp-storage".
 
 The __url__ value must correspond to the chosen storage value. For instance, let's imagine that _storage_ corresponds to a folder in a network drive, e.g. "/Volumes/my.org/www/lcp-storage" on a Mac, and that files stored in this network drive are accessible from the Web at "http://my.org/lcp-storage/*". __url__ must therefore be set to "http://my.org/lcp-storage".
+
+If you are using Amazon S3 buckets to store encrypted publications, and you are using something like "s3:eu-west-3:lcp-storage" as a storage value, the __url__ value will be like "https://lcp-storage.s3.eu-west-3.amazonaws.com" (please read S3 documentation for more details). 
 
 The Encryption Tool will use send to the License Server the _url_ parameter joined to the file name of the encrypted publication. This URL will then be inserted into each license generated for this publication, and it will be used by reading systems to fetch the encrypted publication.  
 
