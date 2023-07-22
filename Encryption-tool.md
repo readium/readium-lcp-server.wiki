@@ -65,12 +65,12 @@ The encryption tool stores the encrypted file in a temporary storage location an
 ### Parameters:
 
 * __-input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
-* __[-contentid]__: optional, unique identifier of the encrypted publication. if omitted a uuid is generated.
-* __[-output]__: temporary location of the encrypted publication. This is a directory path, without filename. This path must be directly accessible from the license server (i.e. it must be on a shared network drive). If not set, the encrypted publication will be temporarily created into the current directory. 
-* __[-temp]__: optional, working folder for temporary files.
-* __[-lcpsv]__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
-* __[-login]__: required if -lcpsv is used; login used to connect to the license server.
-* __[-password]__: required if -lcpsv is used; password used to connect to the license server.
+* __-contentid__: optional, unique identifier of the encrypted publication. if omitted a uuid is generated.
+* __-output__: temporary location of the encrypted publication. This is a directory path, without filename. This path must be directly accessible from the license server (i.e. it must be on a shared network drive). If not set, the encrypted publication will be temporarily created into the current directory. 
+* __-temp__: optional, working folder for temporary files.
+* __-lcpsv__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
+* __-login__: required if -lcpsv is used; login used to connect to the license server.
+* __-password__: required if -lcpsv is used; password used to connect to the license server.
 
 ### Processing
 
