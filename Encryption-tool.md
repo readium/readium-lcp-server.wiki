@@ -40,7 +40,7 @@ The __url__ value must correspond to the chosen storage value. For instance, let
 
 If you are using Amazon S3 buckets to store encrypted publications, and you are using something like "s3:eu-west-3:lcp-storage" as a storage value, the __url__ value will be like "https://lcp-storage.s3.eu-west-3.amazonaws.com" (please read S3 documentation for more details). 
 
-The Encryption Tool will use send to the License Server the _url_ parameter joined to the file name of the encrypted publication. This URL will then be inserted into each license generated for this publication, and it will be used by reading systems to fetch the encrypted publication.  
+The Encryption Tool will send to the License Server the value of the __url__ parameter joined to the file name of the encrypted publication. This URL will then be inserted into each license generated for this publication, and it will be used by reading systems to fetch the encrypted publication.  
 
 
 ### Processing
