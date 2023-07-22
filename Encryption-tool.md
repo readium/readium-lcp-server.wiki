@@ -23,12 +23,12 @@ The encryption tool stores the encrypted file in its target storage location and
 * __-input__: file path of the source file. The utility can load files from a file system or an http(s) server (it will use a GET command).
 * __-storage__: target location for the encrypted publication, without filename. It is either an S3 bucket or the path to a file system in which files are accessible from http(s). See below details on its format. 
 * __-url__: base url associated with the storage. This must be a public URL.
-* __[-contentid]__: optional, unique identifier of the encrypted publication. If omitted, a uuid is generated.
-* __[-filename]__:optional, file name of the encrypted publication; if omitted, contentid is used as a file name.
-* __[-temp]__: optional, working folder for temporary files.
-* __[-lcpsv]__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
-* __[-login]__: required if -lcpsv is used; login used to connect to the license server.
-* __[-password]__: required if -lcpsv is used; password used to connect to the license server.
+* __-contentid__: optional, unique identifier of the encrypted publication. If omitted, a uuid is generated.
+* __-filename__:optional, file name of the encrypted publication; if omitted, contentid is used as a file name.
+* __-temp__: optional, working folder for temporary files.
+* __-lcpsv__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
+* __-login__: required if -lcpsv is used; login used to connect to the license server.
+* __-password__: required if -lcpsv is used; password used to connect to the license server.
 
 ### Format of the __-storage__ parameter and the corresponding _url_ parameter
 
