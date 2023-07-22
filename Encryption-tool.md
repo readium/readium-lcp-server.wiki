@@ -20,8 +20,8 @@ The encryption tool stores the encrypted file in its target storage location and
 
 ### Parameters:
 
-* __-input__: file path of the source file. The utility can load files from a file system or an http(s) server (uses GET).
-* __-storage__: target location of the encrypted publication, without filename. File system path or S3 bucket. See below some details on the format. 
+* __-input__: file path of the source file. The utility can load files from a file system or an http(s) server (it will use a GET command).
+* __-storage__: target location for the encrypted publication, without filename. It is either an S3 bucket or the path to a file system in which files are accessible from http(s). See below details on its format. 
 * __-url__: base url associated with the storage. This must be a public URL.
 * __[-contentid]__: optional, unique identifier of the encrypted publication. If omitted, a uuid is generated.
 * __[-filename]__:optional, file name of the encrypted publication; if omitted, contentid is used as a file name.
@@ -30,9 +30,16 @@ The encryption tool stores the encrypted file in its target storage location and
 * __[-login]__: required if -lcpsv is used; login used to connect to the license server.
 * __[-password]__: required if -lcpsv is used; password used to connect to the license server.
 
-### Format of the __-storage__ parameter
+### Format of the __-storage__ parameter and the corresponding _url_ parameter
 
-If the encrypted publication is stored in an S3 bucket, the syntax is "s3:" + the AWS region (e.g. "eu-west-3") + ":" + the S3 bucket name (e.g. "lcp-storage").
+If encrypted publications are stored in S3 buckets, the requested syntax is "s3:" + the AWS region (e.g. "eu-west-3") + ":" + the S3 bucket name (e.g. "lcp-storage"). Example: "s3:eu-west-3:lcp-storage". 
+
+If encrypted publications are stored in a file system (e.g. a network drive), the syntax depends on the OS on which the Encryption Tool is installed. On MacOS is could be something like "/Volumes/my.org/www/lcp-storage".
+
+The _url_ value must correspond to the chosen storage value. For instance, let's imagine that _storage_ corresponds to a folder in a network drive, e.g. "/Volumes/my.org/www/lcp-storage" on a Mac, and that files stored in this network drive are accessible from the Web at "http://my.org/lcp-storage/*". _url_ must therefore be set to "http://my.org/lcp-storage".
+
+The Encryption Tool will use send to the License Server the _url_ parameter joined to the file name of the encrypted publication. This URL will then be inserted into each license generated for this publication, and it will be used by reading systems to fetch the encrypted publication.  
+
 
 ### Processing
 
