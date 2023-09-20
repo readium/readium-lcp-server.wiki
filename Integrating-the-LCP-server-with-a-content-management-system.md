@@ -35,9 +35,21 @@ The License Server is not visible from the Web; it doesn't store any user inform
 
 Such service is exposed on the Web, and it takes a license identifier as a parameter. 
 
-The (templated) URL to this service must be inserted in the License Status Server configuration, in the line `lsd` section, as value of the `license_link_url` parameter.
+You can shape the URL of the fresh license as you like. For a license with id d038611c-b0b2-4afe-a23b-3322ff3e1f4b, it may be something like:
+1- https://yourdomain.com/somepath/d038611c-b0b2-4afe-a23b-3322ff3e1f4b
+2- https://yourdomain.com/somepath?license_id=d038611c-b0b2-4afe-a23b-3322ff3e1f4b
+3- https://yourdomain.com/somepath?user=xxx&license_id=d038611c-b0b2-4afe-a23b-3322ff3e1f4b
 
-This service checks in the database of the CMS if the license identifier exists; it gets the associated user identifier; then it gets information about the user (its name and email usually), its passphrase hint and hash. There is no need to retrieve the rights associated with the license, they have been saved by the License Server. It then calls the Licence Server and [fetches a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license). It gets a new license in return. Then it returns the license to the caller application.
+The use of "license_id" is imposed as name of the query string parameter. 
+
+The templated URL associated with the License Gateway must be inserted in the License Status Server configuration, in the line `lsd` section, as value of the `license_link_url` parameter. The license identifier must be represented by the parameter `{license_id}`.
+
+Templated URLs must conform to [RFC6570](https://datatracker.ietf.org/doc/html/rfc6570). Let's show what it means for the previous examples:  
+1- https://yourdomain.com/somepath/{license_id}
+2- https://yourdomain.com/somepath{?license_id}
+3- https://yourdomain.com/somepath?user=xxx{&licenseid}
+
+Your License Gateway must check in the database of your CMS if the license identifier exists; it gets the associated user identifier; then it gets information about the user: its name and usually email, its passphrase hint and hash. There is no need to retrieve the rights associated with the license, they have been saved by the License Server. It then calls the Licence Server and [fetches a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license). It gets a new license in return. Then it returns the license to the caller application.
 
 ## Use HTTPS to access to the Status Document Server and the License Gateway
 
