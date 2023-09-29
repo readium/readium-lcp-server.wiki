@@ -29,11 +29,13 @@ Your CMS database must therefore have a structure similar to this:
 
 ### Develop a License Gateway
 
-A client application that is LCP-compliant will request a fresh license (i.e. a license which as been generated some time ago, but may have been updated) each time it detects that the license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. 
+A client application that is LCP-compliant will request a "fresh" license (i.e. a previously generated license which may have been updated) each time it detects that a license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. In such a case, the client application will use an HTTPS (!) GET (!) method to call your **License Gateway**. 
 
-The License Server is not visible from the Web; it doesn't store any user information, therefore it must get user information from your CMS each time a license is requested. For these reasons, you must put in place a "gateway" service which enables fetching an existing license from any client app via an HTTPS (!) GET method. We'll call this a **License Gateway**. 
+As its name indicates, the License Gateway is a bridge between a client application and your License Server. We need this bridge because the License Server generates licences, but it is not visible from the Web and it doesn't store any user information (id, name, email, passphrase hint of passphrase). The License Gateway is a service you have to develop. It is exposed on the Web and it is called with a license identifier as a parameter. 
 
-Such service is exposed on the Web, and it takes a license identifier as a parameter. 
+When receiving a license request (again via an https GET request) your License Gateway must check in the database of your CMS if the license identifier exists; it gets the associated user identifier; then it gets information about the user: its id, and usually name or email, its passphrase hint and hash. There is no need to retrieve the rights associated with the license, they have been saved by the License Server. 
+
+You License Gateway then calls the Licence Server via a POST (!) request, with the license identifier and the user information just retrieved, to [fetch a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license). It gets the fresh license in return. Then it returns the license to the caller application.
 
 You can shape the URL of the fresh license as you like. For a license with id d038611c-b0b2-4afe-a23b-3322ff3e1f4b, it may be something like:
 1. https://yourdomain.com/somepath/d038611c-b0b2-4afe-a23b-3322ff3e1f4b
@@ -48,8 +50,6 @@ Templated URLs must conform to [RFC6570](https://datatracker.ietf.org/doc/html/r
 1. https://yourdomain.com/somepath/{license_id}
 2. https://yourdomain.com/somepath{?license_id}
 3. https://yourdomain.com/somepath?user=xxx{&licenseid}
-
-Your License Gateway must check in the database of your CMS if the license identifier exists; it gets the associated user identifier; then it gets information about the user: its name and usually email, its passphrase hint and hash. There is no need to retrieve the rights associated with the license, they have been saved by the License Server. It then calls the Licence Server and [fetches a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license). It gets a new license in return. Then it returns the license to the caller application.
 
 ## Use HTTPS to access to the Status Document Server and the License Gateway
 
