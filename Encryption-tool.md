@@ -26,9 +26,10 @@ The encryption tool stores the encrypted file in its target storage location and
 * __-contentid__: optional, unique identifier of the encrypted publication. If omitted, a uuid is generated.
 * __-filename__:optional, file name of the encrypted publication; if omitted, contentid is used as a file name.
 * __-temp__: optional, working folder for temporary files.
-* __-lcpsv__: optional, http endpoint of the license server (lcpserver), used for notifying that new content is available.
-* __-login__: required if -lcpsv is used; login used to connect to the license server.
-* __-password__: required if -lcpsv is used; password used to connect to the license server.
+* __-lcpsv__: optional, host name of the License Server to be notified; syntax http://username:password@example.com".
+* __-v2: optional, boolean, indicates a License Server v2.
+* __-notify: optional, URL, notification endpoint of a CMS; syntax http://username:password@example.com.
+* __-verbose: optional, boolean, the information sent to the LCP Server and CMS will be displayed.
 
 ### Format of the __storage__ parameter and the corresponding __url__ parameter
 
