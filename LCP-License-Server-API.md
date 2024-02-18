@@ -9,7 +9,7 @@ The License server exposes several __private__ REST API methods:
 * Store an encrypted publication
 * Fetch an encrypted publication
 * Generate and fetch a license
-* Generate and fetch a licensed publication
+* Generate and fetch a protected publication
 * Update the rights associated with a license
 * List licenses
 * Update a license
@@ -56,7 +56,7 @@ This method fetches the encrypted publication previously stored by the License S
 
 Warning: It does not return anything if the encryption tools manages the storage of the encrypted publication.
 
-Note that an encrypted publication is not associated with any LCP license; this is the result of the initial encryption process applied by e.g. the LCP encryption tool. Do not confuse it with a licensed publication. 
+Note that an encrypted publication is not associated with any LCP license; this is the result of the initial encryption process applied by e.g. the LCP encryption tool. Do not confuse it with a protected publication. 
 
 **GET \<LCPbaseURL\>/contents/\<content_id\>**
 
@@ -278,13 +278,13 @@ Sample partial license:
 }
 ```
 
-## Generate a licensed publication 
+## Generate a protected publication 
 
 This method generates a license from the data resulting from a user transaction on the content management system, and embeds the license in the encrypted publication identified in the request. 
 
 Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
 
-Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the content management system. 
+Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a protected publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the content management system. 
 
 The resulting stream should be returned to the caller. The CMS may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
 
@@ -293,17 +293,17 @@ The resulting stream should be returned to the caller. The CMS may return the st
 Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for generating licenses. 
 
 __Return:__
-* 201+ the licensed publication: Created
+* 201+ the protected publication: Created
 * 400 Bad request 
 * 404 Content not found (type http://readium.org/licensed-content-protection/error/notfound)
 
-## Fetch an existing licensed publication 
+## Fetch an existing protected publication 
 
-This method returns a licensed publication, using its license identifier as key.
+This method returns a protected publication, using its license identifier as key.
 
 Warning 1: It does not return anything if the encryption tools manages the storage of the encrypted publication.
 
-Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a licensed publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the provider's content management system. 
+Warning 2: The License Server provides such functionality mostly for testing purposes. Generating a protected publication is CPU and memory intensive, which goes against the philosophy of the License Server. Providers should not use it unless they have a very good reason to do so; an equivalent functionality can easily be created as part of the provider's content management system. 
 
 The resulting stream is returned to the caller. The caller may return the stream directly to the user as a direct download, or save it as a file in a Web accessible location and present to the user a "download" button.
 
@@ -312,6 +312,6 @@ The resulting stream is returned to the caller. The caller may return the stream
 Payload: {partial license} (json): the structure of the partial license is strictly identical to the one specified for fetching licenses. 
 
 __Return:__
-* 200+ the licensed publication: ok
+* 200+ the protected publication: ok
 * 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
 
