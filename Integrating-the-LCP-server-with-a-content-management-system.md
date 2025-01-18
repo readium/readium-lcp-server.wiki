@@ -17,7 +17,7 @@ Your CMS must integrate four methods of the LCP server API:
 
 For that, you'll have to modify your CMS as follows
 
-### Store license identifiers into your CMS
+## Store license identifiers into your CMS
 
 Each time a user acquires a publication, your CMS must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license). The CMS must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash, plus the rights which will be inserted in the license. The CMS gets a new license in return. 
 
@@ -27,7 +27,7 @@ Your CMS database must therefore have a structure similar to this:
 
 ![CMS database structure, transaction, user, publication](https://edrlab.org/public/img/LCP-CMS-database.png)
 
-### Develop a License Gateway
+## Develop a License Gateway
 
 A client application that is LCP-compliant will request a "fresh" license (i.e. a previously generated license which may have been updated) each time it detects that a license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. In such a case, the client application will use an HTTPS (!) GET (!) method to call your **License Gateway**. 
 
@@ -57,7 +57,7 @@ The License Status Server and the License Fetcher are accessible from the Web, t
 
 To setup HTTPS, you may consider using an NGINX reverse-proxy. There are many how-to for this free software, and its configuration is quite easy. If you're not using TCP port 80 for the Status Document Server, a proper configuration of the reverse-proxy will enable you to show to the Web clean URLs with no TCP port indication.  
 
-### Develop a tool to check overshared licenses and to revoke licenses when required
+## Develop a tool to check overshared licenses and to revoke licenses when required
 
 The License Status Server is notified of each use of a license by a new client app (this is what the `register` message sent by any LCP-compliant client app is made for). The License Status Server stores this information, and it is able to [list licences which seem overshared](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#check-overshared-licenses). By oversharing, we mean a sharing a license and its passphrase to a number of people you estimate too high. Let's take an example: if a license if shared on a social network, with its passphrase, you may have suddenly 100 or 1000 people using an LCP-compliant client app to open the corresponding ebook. This is a situation where you want to revoke the license first, and contact the faulty user later. 
 
