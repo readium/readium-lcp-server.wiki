@@ -1,11 +1,11 @@
-S3 storage in the LCP server is managed via the official [AWS SDK stored on Github](https://github.com/aws/aws-sdk-go/). This document is a quick "how-to", extracted from the AWS SDK documentation.  
+S3 storage in the LCP server is managed via the official [AWS SDK stored on Github](https://github.com/aws/aws-sdk-go/). This document is a quick "how-to" extracted from the AWS SDK documentation.  
 
 - First, [create an AWS account](https://aws.amazon.com/premiumsupport/knowledge-center/create-and-activate-aws-account/).
 - Then, [follow this tutorial](https://aws.amazon.com/getting-started/hands-on/backup-files-to-amazon-s3/) to get used to the AWS console. 
 
 # Create a bucket.
 - Connect to the console.
-- Search / select "S3".
+- Search/select "S3".
 - Create a bucket with a unique name (see https://docs.aws.amazon.com/AmazonS3/latest/dev/BucketRestrictions.html).
 - Select a region.
 - Disable "Block all public access".
@@ -35,7 +35,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteAccessPermissions
 }
 ```
 
-warning: change name-of-your-bucket for the name of your bucket.
+Obvious: change name-of-your-bucket for the name of your bucket.
 
 # Get your credentials
 Source: https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/setting-up.html
@@ -55,7 +55,7 @@ ex. https://s3.console.aws.amazon.com/s3/buckets/name-of-your-bucket?region=eu-w
 # Set environment variables
 Source: https://docs.aws.amazon.com/sdk-for-go/v1/developer-guide/configuring-sdk.html  
 
-The AWS Region needs to be provided in the AWS config file (`.aws/config`) or as the AWS_REGION environment variable.
+The AWS Region must be provided in the AWS config file (`.aws/config`) or as the AWS_REGION environment variable.
 
 The AWS SDK for Go requires credentials (an access key id and a secret access key) to sign requests to AWS. These are used to sign programmatic requests that you make to AWS. You can specify your credentials either in the AWS credentials file (`.aws/credentials`) or  as the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables.
 
@@ -78,18 +78,17 @@ This client uses `bucket` and `object` keys as parameters.
 Try
 
 ```
-$ cd /Users/laurentlemeur/work/gospace/src/s3test
 $ go run s3test.go -b name-of-your-bucket -k moby-dick.epub -d 10m < moby-dick.epub
 ```
 
 -> is now fetchable via something like https://edrlab-lcp-storage.s3.eu-west-3.amazonaws.com/moby-dick.epub
 (the exact URL is found in the AWS console, object screen).
 
-# Configure properly the LCP server 
+# Configure the LCP server 
 
-Read carefully the [LCP Server configuration page](https://github.com/readium/readium-lcp-server/blob/master/README.md). 
+Read the [LCP Server configuration page](https://github.com/readium/readium-lcp-server/blob/master/README.md) carefully. 
 
-A few S3 parameters are used in the LCP Server codebase but not described in the LCP Server configuration page, because they don't seem to be used in practice. 
+A few S3 parameters are used in the LCP Server codebase but not described in the LCP Server configuration page because they don't seem to be used in practice. 
 
 This is the case for the `token` parameter, described in [AWS Temporary Security Credentials in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html), potentially used if credentials are defined in the configuration file, by a call to [NewsStaticCredentials](https://docs.aws.amazon.com/sdk-for-go/api/aws/credentials/#NewStaticCredentials).  
 
