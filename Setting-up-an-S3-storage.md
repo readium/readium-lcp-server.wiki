@@ -68,11 +68,14 @@ $ export AWS_SECRET_ACCESS_KEY=YOUR_SECRET_KEY
 warning: make sure these environment variables are set permanently.
 
 # Test 
-Go to https://github.com/aws/aws-sdk-go/
+Go to https://github.com/aws/aws-sdk-go/ and read carefully doc.go. 
 
-Copy/paste the sample in s3test.go in a gospace/src/s3test folder (replace "gospace" by your own go space folder name). This cli uses bucket and object key as parameters.
+Copy/paste the sample found in `doc.go` in a new file named `s3test.go` stored in a `s3test` workspace folder. 
+Copy an epub file (e.g. moby-dick.epub) into this workspace folder.
 
-Copy an epub file (e.g. moby-dick.epub) into this test folder.
+This client uses `bucket` and `object` keys as parameters.
+
+Try
 
 ```
 $ cd /Users/laurentlemeur/work/gospace/src/s3test
