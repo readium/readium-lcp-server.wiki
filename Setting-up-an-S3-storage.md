@@ -68,7 +68,7 @@ $ export AWS_SECRET_ACCESS_KEY=YOUR_SECRET_KEY
 warning: make sure these environment variables are set permanently.
 
 # Test 
-Go to https://github.com/aws/aws-sdk-go/ and read carefully doc.go. 
+Go to https://github.com/aws/aws-sdk-go/ and read the content of `doc.go` carefully. 
 
 Copy/paste the sample found in `doc.go` in a new file named `s3test.go` stored in a `s3test` workspace folder. 
 Copy an epub file (e.g. moby-dick.epub) into this workspace folder.
