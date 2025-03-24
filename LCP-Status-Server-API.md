@@ -170,15 +170,15 @@ This methods revokes (after use) or cancels (before use) a license by sending a 
 
 **PATCH \<LSDbaseURL>/licenses/\<license_id>/status**
 
-A 'cancel' command returns a 400 error if the current status is not 'ready' and 'revoke' returns an error if the current status is not 'active'.
+Payload: {partial license status document} (json)
+
+A 'cancelled' status in the payload returns a 400 error if the current status is not 'ready', and 'revoked' returns an error if the current status is not 'active'.
 
 The LSD server internally calls the LCP server and updates the expiration time to “now”. 
 
-Payload: {license-status} (json)
-
 __Return:__
 * 200: ok
-* 400 (bad request) The new status is not compatible with current status.
+* 400 (bad request) The new status is incompatible with the current status.
 * 401: unauthorized (type http://readium.org/license-status-document/error/unauthorized)
 * 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
 * 5xx: internal error (type http://readium.org/license-status-document/error/server)
