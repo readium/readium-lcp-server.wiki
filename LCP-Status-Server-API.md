@@ -65,17 +65,13 @@ where:
 
 __Return:__
 * 200+ the updated license status: ok
-* 400 (bad request) Your device could not be registered properly
- * Probable causes:
-  * The license has been revoked
-  * The identifier is badly formatted
-  * The name is too long
+* 400 (bad request) Your device could not be registered correctly. Probable causes are that the license has been revoked, the identifier is badly formatted or the name is too long
 * 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
 * 5xx (internal error) An unexpected error has occurred.
 
 ## Process a lending return
 
-The method checks that the calling device is activated, then modifies the end date associated with the given license; it will be set to “now”. This method calls the “rights” method of the LCP server.
+The method checks that the calling device is activated and then modifies the end date associated with the given license; it will be set to “now”. This method calls the “rights” method of the LCP server.
 
 **PUT \<LSDbaseURL>/licenses/\<license_id>/return{?id, name}**
 
@@ -105,25 +101,25 @@ where:
 __Return:__
 * 200+ the updated license status: ok
 * 400 (bad request) Your publication could not be renewed properly.
-* 403 (rejected) Incorrect renewal period, your publication could not be renewed.
+* 403 (rejected) Incorrect renewal period; your publication could not be renewed.
 * 404 (not found) This license does not exist in the database.
 * 5xx (internal error)  An unexpected error has occurred.
 
-__Note 1:__ in the absence of the end parameter in the request, the default number of additional days (renew_days) found in the configuration file will be used. In there is none, an internal error is sent back with a message “No default renew period (parameter renew-days) found in the configuration file.”.
+__Note 1:__ in the absence of the end parameter in the request, the default number of additional days (renew_days) found in the configuration file will be used. If there is none, an internal error is sent back with the message “No default renew period (parameter renew-days) found in the configuration file.”.
 
-__Note 2:__ the potential rights end parameter is initialized at the time the license is added to the LSD server. The corresponding number of days is the max value between a/ the value of renting_days in the configuration file and b/ the number of days passed as the "end" parameter of the method. If means that if renting_days is lower than end, no renewal is possible (potential_rights_end equals the initial end of the loan).  
+__Note 2:__ the potential rights end parameter is initialized when the license is added to the LSD server. The corresponding number of days is the max value between a/ the value of renting_days in the configuration file and b/ the number of days passed as the "end" parameter of the method. If means that if renting_days is lower than the end date, no renewal is possible (potential_rights_end equals the initial end of the loan).  
 
 ## Check overshared licenses
 
 __Private method.__
 
-This method returns a sequence of license statuses, in their id order. 
+This method returns a sequence of license statuses in their id order. 
 
 **GET \<LSDbaseURL>/licenses{?devices, page, per_page}**
 
-It is used to filter the licenses that have been used by a large number of devices. The devices parameter represents the minimum number of devices. 
+It is used to filter the licenses that many devices have used. The devices parameter represents the minimum number of devices. 
 
-The pagination mechanism is based on the Link headers RFC (https://tools.ietf.org/html/rfc5988 ) and the Github pagination syntax (https://developer.github.com/v3/#pagination). 
+The pagination mechanism is based on the Link headers RFC (https://tools.ietf.org/html/rfc5988 ) and the GitHub pagination syntax (https://developer.github.com/v3/#pagination). 
 
 Partial license statuses are returned, e.g.:
 
@@ -143,7 +139,7 @@ Partial license statuses are returned, e.g.:
 __Return:__ 
 * 200 + the requested array of partial licenses: ok
 * 401: unauthorized
-* 400: bad request; the devices boundary or pagination parameters are wrong 
+* 400: bad request; the device boundary or pagination parameters are wrong 
 * 5xx: internal error
 
 Example: http://lsdserver.my.org/licenses?devices=100&page=2
@@ -166,13 +162,13 @@ __Return:__
 
 __Private method.__
 
-This methods revokes (after use) or cancels (before use) a license by sending a partial license status document, containing the new status and a message indicating why the status is being changed.
+This method revokes (after use) or cancels (before use) a license by sending a partial license status document, containing the new status and a message indicating why the status is being changed.
 
 **PATCH \<LSDbaseURL>/licenses/\<license_id>/status**
 
 Payload: {partial license status document} (json)
 
-A 'cancelled' status in the payload returns a 400 error if the current status is not 'ready', and 'revoked' returns an error if the current status is not 'active'.
+If the current status is not 'ready', calling this method with a 'cancelled' status in the payload results in a 400 error. If the current status is not 'active', calling this method with a 'revoked' status also results in an error.
 
 The LSD server internally calls the LCP server and updates the expiration time to “now”. 
 
