@@ -182,7 +182,6 @@ __Return:__
 Sample partial license status document:
 ```
 {
-  "status": "revoked",
-  "message": "Your license has been revoked because it has been used on 589 devices in less than a week.",
+  "status": "revoked"
 }
 ```
