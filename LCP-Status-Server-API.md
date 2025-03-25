@@ -168,7 +168,7 @@ This method revokes (after use) or cancels (before use) a license by sending a p
 
 Payload: {partial license status document} (json)
 
-If the current status is not 'ready', calling this method with a 'cancelled' status in the payload results in a 400 error. If the current status is not 'active', calling this method with a 'revoked' status also results in an error.
+Cancelling a license is only possible if its status is 'ready'. Revoking a license is only possible if its status is 'active' or 'ready'.
 
 The LSD server internally calls the LCP server and updates the expiration time to “now”. 
 
