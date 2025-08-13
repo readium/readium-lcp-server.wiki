@@ -1,6 +1,6 @@
 # In brief
 
-The License status server stores, for each license, a its ID, its status, the date of last update of the license rights (in the case of a loan return or extension), the date of last update of the status, plus a sequence of past events. Each event is made of an event type, timestamp, originating device identifier and name.
+The License Status Server stores, for each license, its ID, its status, the date of the last update of the license rights (in the case of a loan return or extension), the date of the last status update, and a sequence of past events. Each event is made of an event type, timestamp, originating device identifier, and name.
 
 The License Status server exposes several REST API methods:
 
@@ -17,11 +17,11 @@ Private methods (authentication required)
 * Revoke/cancel a license
 
 From the user device, the registration workflow is as follows:
-1. The user makes a transaction;
-1. He gets a license;
-1. Each time he opens the publication, if the license contains a link to a status document and the device is online, then the status document is requested;
-1. If the device wasn’t registered before for this license and if the status document contains an registration link, then the device calls the registration link;
-1. As per the specification, if the server rejected the registration, the device must not let the user open the book before a successful attempt is made. It should store a positive result;
+1. The user makes a transaction.
+1. He gets a license.
+1. Each time he opens the publication, if the license contains a link to a status document and the device is online, then the status document is requested.
+1. If the device wasn’t registered before for this license and if the status document contains a registration link, then the device calls the registration link;
+1. As per the specification, if the server rejects the registration, the device must not let the user open the book before a successful attempt is made. It should store a positive result.
 1. If the license was updated (test of a timestamp in the status document), the device downloads the updated license. 
 
 # API
@@ -30,7 +30,7 @@ From the user device, the registration workflow is as follows:
 
 __Private method.__
 
-This method is called by the License Server after generation of a license. The complete license is provided as a payload; the Status Server then extracts the information it needs from the license structure. 
+The License Server invokes this method after a license has been generated. The complete license is provided as a payload; the Status Server then extracts the necessary information from the license structure. 
 
 **PUT \<LSDbaseURL>/licenses**
 
@@ -60,23 +60,23 @@ Any certified device MUST call this method the first time it processes an LCP li
 **POST \<LSDbaseURL>/licenses/\<license_id>/register{?id, name}**
 
 where:
-* id is the device identifier in the form of a UUID
+* id is the device identifier in the form of a URL-encoded string (a UUID is recommended)
 * name is the device name in the form of a URL-encoded string
 
 __Return:__
 * 200+ the updated license status: ok
-* 400 (bad request) Your device could not be registered correctly. Probable causes are that the license has been revoked, the identifier is badly formatted or the name is too long
+* 400 (bad request) Your device could not be registered correctly. Probable causes are that the license has been revoked, the identifier is poorly formatted, or the name is too long
 * 404 (not found) This license does not exist in the database (type http://readium.org/license-status-document/error/notfound)
 * 5xx (internal error) An unexpected error has occurred.
 
 ## Process a lending return
 
-The method checks that the calling device is activated and then modifies the end date associated with the given license; it will be set to “now”. This method calls the “rights” method of the LCP server.
+The method checks that the calling device is activated and then modifies the end date associated with the given license, setting it to “now”. This method calls the “rights” method of the LCP server.
 
 **PUT \<LSDbaseURL>/licenses/\<license_id>/return{?id, name}**
 
 where:
-* id is the device identifier in the form of a UUID
+* id is the device identifier in the form of a URL-encoded string (a UUID is recommended)
 * name is the device name in the form of a URL-encoded string
 
 __Return:__
@@ -89,13 +89,13 @@ __Return:__
 
 ## Process a lending renewal
 
-The method checks that the calling device is activated, then modifies the end date associated with the license.This method call the “rights” method of the LCP server.
+The method checks that the calling device is activated, then modifies the end date associated with the license. This method calls the “rights” method of the LCP server.
 
 **PUT \<LSDbaseURL>/licenses/\<license_id>/renew{?end, id, name}**
 
 where:
 * end is the requested end date and time, in the form of a W3C date-time (YYYY-MM-DDThh:mm:ssTZD)
-* id is the device identifier in the form of a UUID
+* id is the device identifier in the form of a URL-encoded string (a UUID is recommended)
 * name is the device name in the form of a URL-encoded string
 
 __Return:__
@@ -107,19 +107,19 @@ __Return:__
 
 __Note 1:__ in the absence of the end parameter in the request, the default number of additional days (renew_days) found in the configuration file will be used. If there is none, an internal error is sent back with the message “No default renew period (parameter renew-days) found in the configuration file.”.
 
-__Note 2:__ the potential rights end parameter is initialized when the license is added to the LSD server. The corresponding number of days is the max value between a/ the value of renting_days in the configuration file and b/ the number of days passed as the "end" parameter of the method. If means that if renting_days is lower than the end date, no renewal is possible (potential_rights_end equals the initial end of the loan).  
+__Note 2:__ The potential rights end parameter is initialized when the license is added to the LSD server. The corresponding number of days is the maximum value between a/ the value of renting_days in the configuration file and b/ the number of days passed as the "end" parameter of the method. It means that if renting_days is lower than the end date, no renewal is possible (potential_rights_end equals the initial end of the loan).  
 
 ## Check overshared licenses
 
 __Private method.__
 
-This method returns a sequence of license statuses in their id order. 
+This method returns a sequence of license statuses in the order of their IDs. 
 
 **GET \<LSDbaseURL>/licenses{?devices, page, per_page}**
 
 It is used to filter the licenses that many devices have used. The devices parameter represents the minimum number of devices. 
 
-The pagination mechanism is based on the Link headers RFC (https://tools.ietf.org/html/rfc5988 ) and the GitHub pagination syntax (https://developer.github.com/v3/#pagination). 
+The pagination mechanism is based on the Link headers RFC (https://tools.ietf.org/html/rfc5988) and GitHub's pagination syntax (https://developer.github.com/v3/#pagination). 
 
 Partial license statuses are returned, e.g.:
 
@@ -162,7 +162,7 @@ __Return:__
 
 __Private method.__
 
-This method revokes (after use) or cancels (before use) a license by sending a partial license status document, containing the new status and a message indicating why the status is being changed.
+This method revokes (after use) or cancels (before use) a license by sending a partial license status document that contains the new status and a message indicating why the status is being changed.
 
 **PATCH \<LSDbaseURL>/licenses/\<license_id>/status**
 
