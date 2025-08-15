@@ -212,5 +212,6 @@ The Server returns as a JSON structure:
 
 __Return:__
 * 200: ok
+* 401: unauthorized (type http://readium.org/license-status-document/error/unauthorized)
 * 5xx: internal error (type http://readium.org/license-status-document/error/server)
 
