@@ -15,6 +15,7 @@ Private methods (authentication required)
 * Filter licenses
 * List all registered devices for a given licence
 * Revoke/cancel a license
+* Count licenses
 
 From the user device, the registration workflow is as follows:
 1. The user makes a transaction.
@@ -185,3 +186,31 @@ Sample partial license status document:
   "status": "revoked"
 }
 ```
+
+## Count licenses 
+
+__Private method.__
+
+This method returns the number of LCP licenses generated between two dates.
+
+**GET \<LSDbaseURL>/licensecount**
+
+Query parameters (optional): 
+* from: start date (date and time, RFC3339 format). By default, this is one year before the current date and time. 
+* to: end date (date and time, RFC3339 format). By default, this is the current date and time.
+
+The Server returns as a JSON structure:
+* total: the total number of LCP licenses
+* ready: the number of LCP licenses in the ready state
+* active: the number of LCP licenses in the active state
+* expired: the number of LCP licenses in the expired state
+* returned: the number of LCP licenses in the returned state
+* revoked: the number of LCP licenses in the revoked state
+* cancelled: the number of LCP licenses in the cancelled state
+* from: the start date and time as processed by the server
+* to: the end date and time as processed by the server
+
+__Return:__
+* 200: ok
+* 5xx: internal error (type http://readium.org/license-status-document/error/server)
+
