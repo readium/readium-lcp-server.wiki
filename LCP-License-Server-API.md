@@ -143,6 +143,7 @@ The only data stored into the License server database are:
 
 __Return:__
 * 201 + the license: Created
+* 400 Bad request; the payload is incorrect.
 * 404 Content not found (type http://readium.org/licensed-content-protection/error/notfound)
 
 __Processing of the partial license__
@@ -198,9 +199,8 @@ The payload structure is a partial LCP license document, which will be completed
 
 __Return:__
 * 200 + the requested license: ok
+* 400 Bad request; the payload is incorrect.
 * 404 License not found (type http://readium.org/licensed-content-protection/error/notfound)
-
-
 
 
 ## List licenses 
