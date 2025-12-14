@@ -1,4 +1,4 @@
-Integrating the LCP server in an existing CMS (content management system) or distribution platform takes some time, and requires reading the following instructions:
+Integrating the LCP server in an existing ebook delivery platform takes some time, and requires reading the following instructions:
 
 ## Notify the License Server from each encryption of a publication
 
@@ -6,36 +6,36 @@ Every incoming publication is encrypted by a service external to the License Ser
 
 This external service must use the [Store Method](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#store-the-data-resulting-from-an-external-encryption) of the License Server after encrypting each file, so that the License Server can then generate licenses for this content. 
 
-## Connect your CMS to the license server 
+## Connect your platform to the license server 
 
-Your CMS must integrate four methods of the LCP server API:
+Your platform must integrate four methods of the LCP server API:
 
 * [generate a new license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license)
 * [fetch a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license)
 * [check overshared licenses](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#check-overshared-licenses)
 * [revoke a license](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license)
 
-For that, you'll have to modify your CMS as follows
+For that, you'll have to modify your platform as follows
 
-## Store license identifiers into your CMS
+## Store license identifiers into your platform
 
-Each time a user acquires a publication, your CMS must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license). The CMS must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash, plus the rights which will be inserted in the license. The CMS gets a new license in return. 
+Each time a user acquires a publication, your platform must call the License Server to [generate a new license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#generate-a-license). The system must pass as a payload some user information (the level of details is chosen by the provider), the user passphrase hint and hash, plus the rights which will be inserted in the license. The platform gets a new license in return. 
 
-The CMS must then associate the license identifier with the user transaction for future use. This information must be stored in the CMS database. 
+The platform must then associate the license identifier with the user transaction for future use. This information must be stored in the database. 
 
-Your CMS database must therefore have a structure similar to this: 
+Your database must therefore have a structure similar to this: 
 
 ![CMS database structure, transaction, user, publication](https://edrlab.org/public/img/LCP-CMS-database.png)
 
 ## Develop a License Gateway
 
-A client application that is LCP-compliant will request a "fresh" license (i.e. a previously generated license which may have been updated) each time it detects that a license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. In such a case, the client application will use an HTTPS (!) GET (!) method to call your **License Gateway**. 
+A client application that is LCP-compliant will request a "fresh" license (i.e., a previously generated license that may have been updated) each time it detects that a license has been modified. It can be after a loan extension, a return, a cancellation or a revocation. In such a case, the client application will use an HTTPS (!) GET (!) method to call the **License Gateway**. 
 
-As its name indicates, the License Gateway is a bridge between a client application and your License Server. We need this bridge because the License Server generates licences, but it is not visible from the Web and it doesn't store any user information (id, name, email, passphrase hint of passphrase). The License Gateway is a service you have to develop. It is exposed on the Web and it is called with a license identifier as a parameter. 
+As its name indicates, the License Gateway is a bridge between a client application and the License Server. We need this bridge because the License Server generates licences, but it is not visible from the Web, and it doesn't store any user information (id, name, email, passphrase hint, passphrase). The License Gateway is a service you have to develop. It is exposed on the Web, and it is called with a license identifier as a parameter. 
 
-When receiving a license request (again via an https GET request) your License Gateway must check in the database of your CMS if the license identifier exists; it gets the associated user identifier; then it gets information about the user: its id, and usually name or email, its passphrase hint and hash. There is no need to retrieve the rights associated with the license, they have been saved by the License Server. 
+When receiving a license request (again via an https GET request) the License Gateway must check in the database of the platform if the license identifier exists; it gets the associated user identifier; then it gets information about the user: its id, and usually name or email, its passphrase hint and hash. There is no need to retrieve the rights associated with the license, they have been saved by the License Server. 
 
-You License Gateway then calls the Licence Server via a POST (!) request, with the license identifier and the user information just retrieved, to [fetch a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license). It gets the fresh license in return. Then it returns the license to the caller application.
+Your License Gateway then calls the Licence Server via a POST (!) request, with the license identifier and the user information just retrieved, to [fetch a fresh license](https://github.com/readium/readium-lcp-server/wiki/LCP-License-Server-API#fetch-a-fresh-license). It gets the fresh license in return. Then it returns the license to the caller application.
 
 You can shape the URL of the fresh license as you like. For a license with id d038611c-b0b2-4afe-a23b-3322ff3e1f4b, it may be something like:
 1. https://yourdomain.com/somepath/d038611c-b0b2-4afe-a23b-3322ff3e1f4b
@@ -61,7 +61,7 @@ To setup HTTPS, you may consider using an NGINX reverse-proxy. There are many ho
 
 The License Status Server is notified of each use of a license by a new client app (this is what the `register` message sent by any LCP-compliant client app is made for). The License Status Server stores this information, and it is able to [list licences which seem overshared](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#check-overshared-licenses). By oversharing, we mean a sharing a license and its passphrase to a number of people you estimate too high. Let's take an example: if a license if shared on a social network, with its passphrase, you may have suddenly 100 or 1000 people using an LCP-compliant client app to open the corresponding ebook. This is a situation where you want to revoke the license first, and contact the faulty user later. 
 
-To do that, you have to develop an interactive tool (it may be a Web tool or a command-line tool, part of your CMS or not) that allows checking if some licenses have been overshared. The user of the system can choose the threshold (of number of device registrations). The server endpoint returns a paginated list that contains a license id, a status and a device count. Using this information, the user of the interactive tool can decide to revoke or not these licenses.
+To do that, you have to develop an interactive tool (it may be a Web tool or a command-line tool, part of your platform or not) that allows checking if some licenses have been overshared. The user of the system can choose the threshold (of number of device registrations). The server endpoint returns a paginated list that contains a license id, a status and a device count. Using this information, the user of the interactive tool can decide to revoke or not these licenses.
 
 The tool revokes a license by calling the [revocation service](https://github.com/readium/readium-lcp-server/wiki/LCP-Status-Server-API#revokecancel-a-license) of the License Status Server. A revoked license cannot be un-revoked.  
  
@@ -89,7 +89,7 @@ There is no "best" solution, LCP is very flexible and you should choose the solu
 
 ## Give access to an helper page
 
-Users will forget their passphrase. Whatever passphrase is chosen and whatever hint is displayed, some users will need a way to get their passphrase back. But as it is personal information, you, as a provider, should not store this passphrase in clear: you will store instead the passphrase *hash* in your CMS, and send this information to the License Server when needed.
+Users will forget their passphrase. Whatever passphrase is chosen and whatever hint is displayed, some users will need a way to get their passphrase back. But as it is personal information, you, as a provider, should not store this passphrase in clear: you will store instead the passphrase *hash* in your platform, and send this information to the License Server when needed.
 
 This is why the URL of a helper page must be present in each license. This link is indicated in the License Server configuration in the `license` section, `links` sub-section, via the `hint` property. This link may be templated and contain a license identifier, but this is not required. The corresponding resource should be an html page which gives advice on how to change the passphrase. After such change, the status document will indicate that the license has been updated and, if the user is online, he will be able to open his publications with the new passphrase. 
 
